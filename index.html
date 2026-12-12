@@ -891,5 +891,31 @@
     renderContent();
     setTimeout(runLiveScan, 350);
   </script>
+
+<style>
+#vpn-top-bar{background:rgba(255,107,0,0.14);border:1px solid rgba(255,107,0,0.45);color:#ffb380;font-size:12px;text-align:center;padding:8px 12px;border-radius:10px;margin:10px 12px 0;direction:rtl;font-family:inherit}
+#vpn-alert-modal{position:fixed;inset:0;background:rgba(0,0,0,0.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px;direction:rtl}
+.vpn-card{background:#16161c;border:1px solid rgba(255,107,0,0.5);border-radius:18px;max-width:340px;width:100%;padding:22px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,0.6);color:#fff}
+.vpn-icon{font-size:38px;margin-bottom:8px}
+.vpn-title{font-size:16px;font-weight:700;color:#ff7a18;margin-bottom:10px}
+.vpn-desc{font-size:13px;line-height:1.7;color:#d1d5db;margin-bottom:18px}
+.vpn-btn{width:100%;background:linear-gradient(135deg,#ff6b00,#ff8c00);color:#fff;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer}
+</style>
+<div id="vpn-alert-modal">
+  <div class="vpn-card">
+    <div class="vpn-icon">⚠️</div>
+    <div class="vpn-title">قبل از تست پینگ، VPN را خاموش کنید</div>
+    <div class="vpn-desc">صفحه مینی‌اپ با موفقیت باز شد.<br>برای دریافت <b>پینگ واقعی اینترنت خودتان</b>، همین الان <b>VPN را خاموش کنید</b> و سپس دکمه تست زنده را بزنید.</div>
+    <button class="vpn-btn" onclick="document.getElementById('vpn-alert-modal').style.display='none'">متوجه شدم، ادامه ⚡</button>
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  var bar = document.createElement("div");
+  bar.id = "vpn-top-bar";
+  bar.innerHTML = "⚠️ برای نتیجه دقیق، قبل از شروع تست <b>VPN را خاموش کنید</b>.";
+  document.body.insertBefore(bar, document.body.firstChild);
+});
+</script>
 </body>
 </html>
