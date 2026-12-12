@@ -11,12 +11,11 @@
       --bg-base: #0b0c10;
       --bg-glow-1: rgba(255, 107, 0, 0.16);
       --bg-glow-2: rgba(255, 145, 0, 0.08);
-      /* شیشه مات (Matte Frosted Glass) */
       --glass-matte: rgba(26, 28, 36, 0.84);
       --glass-matte-hover: rgba(34, 37, 48, 0.92);
       --glass-btn: rgba(36, 39, 50, 0.88);
-      --glass-border: rgba(255, 255, 255, 0.075);
-      --glass-border-orange: rgba(255, 115, 0, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-border-orange: rgba(255, 115, 0, 0.42);
       --orange: #ff6b00;
       --orange-soft: #ff8c38;
       --orange-matte: rgba(255, 107, 0, 0.22);
@@ -43,7 +42,7 @@
       background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
-      padding: 16px 14px 96px;
+      padding: 14px 12px 92px;
     }
 
     .container {
@@ -51,12 +50,11 @@
       margin: 0 auto;
     }
 
-    /* هدر */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand {
@@ -121,41 +119,79 @@
       50% { opacity: 0.4; transform: scale(0.8); }
     }
 
-    /* تب‌های شیشه‌ای مات (۳ دکمه) */
     .tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      padding: 6px;
+      padding: 5px;
       border-radius: 16px;
       background: var(--glass-matte);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(22px) saturate(110%);
       -webkit-backdrop-filter: blur(22px) saturate(110%);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .tab-btn {
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      padding: 10px 6px;
+      padding: 9px 4px;
       border-radius: 12px;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
-      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tab-btn span.ico {
+      font-size: 15px;
+      line-height: 1;
     }
 
     .tab-btn.active {
-      background: linear-gradient(180deg, rgba(255, 107, 0, 0.24), rgba(255, 107, 0, 0.14));
+      background: linear-gradient(180deg, rgba(255, 107, 0, 0.26), rgba(255, 107, 0, 0.14));
       border-color: var(--glass-border-orange);
       color: #fff;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 14px rgba(255, 107, 0, 0.16);
     }
 
-    /* نوار وضعیت و دکمه اسکن لحظه‌ای */
+    .game-filters {
+      display: none;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .game-filters.show {
+      display: flex;
+    }
+
+    .filter-chip {
+      flex: 1;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-matte);
+      color: var(--text-muted);
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--orange-matte);
+      border-color: var(--glass-border-orange);
+      color: #fff;
+    }
+
     .scan-bar {
       display: flex;
       align-items: center;
@@ -167,11 +203,15 @@
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(22px) saturate(110%);
       -webkit-backdrop-filter: blur(22px) saturate(110%);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .scan-bar.hidden {
+      display: none;
     }
 
     .scan-info {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       line-height: 1.6;
     }
@@ -187,14 +227,17 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       color: #fff;
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 13px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 18px rgba(255, 107, 0, 0.18);
       transition: transform 0.15s ease, background 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
     }
 
     .btn-matte-orange:active {
@@ -206,17 +249,6 @@
       cursor: not-allowed;
     }
 
-    .btn-full {
-      width: 100%;
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-
-    /* کارت‌های شیشه‌ای مات */
     .cards-list {
       display: flex;
       flex-direction: column;
@@ -233,7 +265,6 @@
       position: relative;
       overflow: hidden;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.32);
-      transition: border-color 0.2s ease;
     }
 
     .dns-card.top-rank {
@@ -244,25 +275,55 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .provider-name {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-size: 14.5px;
       font-weight: 800;
+      flex-wrap: wrap;
     }
 
     .rank-tag {
-      font-size: 11px;
-      padding: 2px 8px;
+      font-size: 10.5px;
+      padding: 2px 7px;
       border-radius: 8px;
       background: var(--orange-matte);
       color: var(--orange-soft);
       border: 1px solid rgba(255, 115, 0, 0.28);
       font-weight: 700;
+    }
+
+    .metrics-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .meta-badge {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: rgba(15, 17, 22, 0.65);
+      border: 1px solid var(--glass-border);
+      padding: 3px 8px;
+      border-radius: 8px;
+      direction: ltr;
+    }
+
+    .game-tag {
+      font-size: 10.5px;
+      color: var(--orange-soft);
+      background: rgba(255, 107, 0, 0.12);
+      border: 1px solid rgba(255, 107, 0, 0.22);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 600;
     }
 
     .ping-pill {
@@ -276,6 +337,7 @@
       font-size: 12px;
       font-weight: 700;
       direction: ltr;
+      flex-shrink: 0;
     }
 
     .dot {
@@ -288,7 +350,6 @@
     .dot.bad { background: var(--red); }
     .dot.wait { background: var(--text-muted); }
 
-    /* دکمه‌های کپی شیشه‌ای مات */
     .ip-rows {
       display: flex;
       flex-direction: column;
@@ -315,21 +376,22 @@
     }
 
     .ip-label {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       font-weight: 600;
+      margin-bottom: 2px;
     }
 
     .ip-val {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: #fff;
       direction: ltr;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      max-width: 210px;
+      max-width: 225px;
     }
 
     .copy-chip {
@@ -337,68 +399,44 @@
       color: var(--orange-soft);
       background: rgba(255, 107, 0, 0.12);
       border: 1px solid rgba(255, 107, 0, 0.25);
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 8px;
       font-weight: 700;
       flex-shrink: 0;
     }
 
-    /* استایل کارت‌های آموزش */
-    .guide-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 12.5px;
-      line-height: 1.75;
-      color: #d1d5db;
-    }
-
-    .guide-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 9px 11px;
-      border-radius: 12px;
-      background: var(--glass-btn);
-      border: 1px solid var(--glass-border);
-    }
-
-    .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      background: var(--orange-matte);
-      border: 1px solid rgba(255, 115, 0, 0.3);
-      color: var(--orange-soft);
-      font-size: 11.5px;
+    .guide-title {
+      font-size: 14px;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
+      margin-bottom: 8px;
+      color: var(--orange-soft);
     }
 
-    .path-code {
+    .guide-body {
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.85;
+    }
+
+    .guide-code {
       display: inline-block;
-      direction: ltr;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      color: #fff;
-      background: rgba(11, 12, 16, 0.72);
+      background: rgba(15, 17, 22, 0.78);
       border: 1px solid var(--glass-border);
       padding: 2px 7px;
-      border-radius: 6px;
-      margin-top: 3px;
+      border-radius: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      direction: ltr;
+      color: #fff;
+      margin: 2px 0;
     }
 
-    /* نوتیفیکیشن کپی */
     .toast {
       position: fixed;
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: rgba(24, 26, 34, 0.94);
+      background: rgba(24, 26, 34, 0.96);
       border: 1px solid var(--glass-border-orange);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -427,7 +465,7 @@
         <div class="brand-icon">⚡</div>
         <div>
           <div class="brand-title">کلاب گیم DNS</div>
-          <div class="brand-sub">تست پینگ لحظه‌ای روی اینترنت شما</div>
+          <div class="brand-sub" id="user-greeting">تست پینگ لحظه‌ای روی اینترنت شما</div>
         </div>
       </div>
       <div class="live-badge">
@@ -437,9 +475,29 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" id="tab-console" onclick="switchTab('console')">🎮 کنسول</button>
-      <button class="tab-btn" id="tab-pc" onclick="switchTab('pc')">💻 کامپیوتر</button>
-      <button class="tab-btn" id="tab-guides" onclick="switchTab('guides')">📖 آموزش</button>
+      <button class="tab-btn active" id="tab-mobile" onclick="switchTab('mobile')">
+        <span class="ico">📱</span>
+        <span>موبایل</span>
+      </button>
+      <button class="tab-btn" id="tab-console" onclick="switchTab('console')">
+        <span class="ico">🎮</span>
+        <span>کنسول</span>
+      </button>
+      <button class="tab-btn" id="tab-pc" onclick="switchTab('pc')">
+        <span class="ico">💻</span>
+        <span>کامپیوتر</span>
+      </button>
+      <button class="tab-btn" id="tab-guide" onclick="switchTab('guide')">
+        <span class="ico">📖</span>
+        <span>آموزش</span>
+      </button>
+    </div>
+
+    <div class="game-filters show" id="mobile-filters">
+      <button class="filter-chip active" onclick="setMobileGame('ALL', this)">همه بازی‌ها</button>
+      <button class="filter-chip" onclick="setMobileGame('MLBB', this)">MLBB</button>
+      <button class="filter-chip" onclick="setMobileGame('PUBG', this)">PUBG</button>
+      <button class="filter-chip" onclick="setMobileGame('COD', this)">Call of Duty</button>
     </div>
 
     <div class="scan-bar" id="scan-bar">
@@ -460,44 +518,108 @@
     if (tg) {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor('#0b0c10');
-      tg.setBackgroundColor('#0b0c10');
+      try {
+        tg.setHeaderColor('#0b0c10');
+        tg.setBackgroundColor('#0b0c10');
+      } catch (e) {}
+      const user = tg.initDataUnsafe?.user;
+      if (user?.first_name) {
+        document.getElementById('user-greeting').textContent = `سلام ${user.first_name} • تست زنده روی اینترنتت`;
+      }
     }
 
     const PROVIDERS = [
-      { id: "shecan", name: "شکن", p1: "178.22.122.100", p2: "185.51.200.2", dot: "178.22.122.100", doh: "https://free.shecan.ir/dns-query", probe: "https://shecan.ir/favicon.ico", ping: null },
-      { id: "electro", name: "الکترو", p1: "78.157.42.100", p2: "78.157.42.101", dot: "78.157.42.100", doh: "https://dns.electrotm.org/dns-query", probe: "https://electrotm.org/favicon.ico", ping: null },
-      { id: "begzar", name: "بگذر", p1: "185.55.226.26", p2: "185.55.225.25", dot: "185.55.226.26", doh: "https://dns.begzar.ir/dns-query", probe: "https://begzar.ir/favicon.ico", ping: null },
-      { id: "radar", name: "رادار گیم", p1: "10.202.10.10", p2: "10.202.10.11", dot: "10.202.10.10", doh: "https://dns.radar.game/dns-query", probe: "https://radar.game/favicon.ico", ping: null },
-      { id: "403", name: "۴۰۳ آنلاین", p1: "10.202.10.202", p2: "10.202.10.102", dot: "10.202.10.202", doh: "https://dns.403.online/dns-query", probe: "https://403.online/favicon.ico", ping: null },
-      { id: "cloudflare", name: "کلودفلر", p1: "1.1.1.1", p2: "1.0.0.1", dot: "1.1.1.1", doh: "https://cloudflare-dns.com/dns-query", probe: "https://1.1.1.1/cdn-cgi/trace", ping: null },
-      { id: "google", name: "گوگل", p1: "8.8.8.8", p2: "8.8.4.4", dot: "8.8.8.8", doh: "https://dns.google/dns-query", probe: "https://dns.google/resolve?name=example.com", ping: null }
+      {
+        id: "electro", name: "الکترو (Electro)",
+        p1: "78.157.42.100", p2: "78.157.42.101",
+        dot: "78.157.42.100", privateDns: "dns.electrotm.org",
+        doh: "https://dns.electrotm.org/dns-query",
+        probe: "https://electrotm.org/favicon.ico",
+        games: ["MLBB", "PUBG", "COD"],
+        ping: null, jitter: null, loss: null
+      },
+      {
+        id: "radar", name: "رادار گیم (Radar)",
+        p1: "10.202.10.10", p2: "10.202.10.11",
+        dot: "10.202.10.10", privateDns: "dns.radar.game",
+        doh: "https://dns.radar.game/dns-query",
+        probe: "https://radar.game/favicon.ico",
+        games: ["MLBB", "PUBG", "COD"],
+        ping: null, jitter: null, loss: null
+      },
+      {
+        id: "403", name: "۴۰۳ آنلاین (403)",
+        p1: "10.202.10.202", p2: "10.202.10.102",
+        dot: "10.202.10.202", privateDns: "dns.403.online",
+        doh: "https://dns.403.online/dns-query",
+        probe: "https://403.online/favicon.ico",
+        games: ["MLBB", "PUBG", "COD"],
+        ping: null, jitter: null, loss: null
+      },
+      {
+        id: "shecan", name: "شکن (Shecan)",
+        p1: "178.22.122.100", p2: "185.51.200.2",
+        dot: "178.22.122.100", privateDns: "free.shecan.ir",
+        doh: "https://free.shecan.ir/dns-query",
+        probe: "https://shecan.ir/favicon.ico",
+        games: ["PUBG", "COD"],
+        ping: null, jitter: null, loss: null
+      },
+      {
+        id: "begzar", name: "بگذر (Begzar)",
+        p1: "185.55.226.26", p2: "185.55.225.25",
+        dot: "185.55.226.26", privateDns: "dns.begzar.ir",
+        doh: "https://dns.begzar.ir/dns-query",
+        probe: "https://begzar.ir/favicon.ico",
+        games: ["MLBB", "COD"],
+        ping: null, jitter: null, loss: null
+      },
+      {
+        id: "cloudflare", name: "کلودفلر (Cloudflare)",
+        p1: "1.1.1.1", p2: "1.0.0.1",
+        dot: "1.1.1.1", privateDns: "1dot1dot1dot1.cloudflare-dns.com",
+        doh: "https://cloudflare-dns.com/dns-query",
+        probe: "https://1.1.1.1/cdn-cgi/trace",
+        games: ["MLBB", "PUBG"],
+        ping: null, jitter: null, loss: null
+      },
+      {
+        id: "google", name: "گوگل (Google)",
+        p1: "8.8.8.8", p2: "8.8.4.4",
+        dot: "8.8.8.8", privateDns: "dns.google",
+        doh: "https://dns.google/dns-query",
+        probe: "https://dns.google/resolve?name=example.com",
+        games: ["MLBB"],
+        ping: null, jitter: null, loss: null
+      }
     ];
 
-    let currentTab = 'console';
+    let currentTab = 'mobile';
+    let selectedMobileGame = 'ALL';
     let isScanning = false;
 
     function switchTab(tab) {
       currentTab = tab;
-      document.getElementById('tab-console').classList.toggle('active', tab === 'console');
-      document.getElementById('tab-pc').classList.toggle('active', tab === 'pc');
-      document.getElementById('tab-guides').classList.toggle('active', tab === 'guides');
-      document.getElementById('scan-bar').style.display = tab === 'guides' ? 'none' : 'flex';
+      ['mobile', 'console', 'pc', 'guide'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+      });
+      document.getElementById('mobile-filters').classList.toggle('show', tab === 'mobile');
+      document.getElementById('scan-bar').classList.toggle('hidden', tab === 'guide');
       if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
-      renderView();
+      renderContent();
     }
 
-    function openExternal(url) {
-      if (tg?.openLink) {
-        tg.openLink(url);
-      } else {
-        window.open(url, '_blank');
-      }
+    function setMobileGame(game, el) {
+      selectedMobileGame = game;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
+      renderContent();
     }
 
     function pingClass(ms) {
       if (ms === null) return { cls: 'wait', text: 'تست نشده' };
-      if (ms === 9999) return { cls: 'bad', text: 'تایم‌اوت' };
+      if (ms >= 9999) return { cls: 'bad', text: 'تایم‌اوت' };
       if (ms <= 130) return { cls: 'good', text: `${ms} ms` };
       if (ms <= 240) return { cls: 'mid', text: `${ms} ms` };
       return { cls: 'bad', text: `${ms} ms` };
@@ -506,108 +628,86 @@
     function renderGuides() {
       return `
         <div class="dns-card top-rank">
-          <div class="card-top">
-            <div class="provider-name">🎮 آموزش تنظیم روی PS5</div>
-            <span class="rank-tag">کنسول</span>
-          </div>
-          <div class="guide-steps">
-            <div class="guide-step">
-              <span class="step-num">1</span>
-              <div>وارد تنظیمات شبکه کنسول شوید:<br/><span class="path-code">Settings → Network → Set Up Internet Connection</span></div>
-            </div>
-            <div class="guide-step">
-              <span class="step-num">2</span>
-              <div>روی اینترنت متصل‌شده دکمه <strong>Options</strong> دسته را بزنید و وارد <span class="path-code">Advanced Settings</span> شوید.</div>
-            </div>
-            <div class="guide-step">
-              <span class="step-num">3</span>
-              <div>گزینه <strong>DNS Settings</strong> را روی <strong>Manual</strong> بگذارید و آی‌پی اول (Primary) و دوم (Secondary) را وارد و ذخیره کنید.</div>
-            </div>
+          <div class="guide-title">📱 تنظیم DNS روی موبایل (MLBB / PUBG / COD)</div>
+          <div class="guide-body">
+            <b>اندروید (بهترین روش — Private DNS):</b><br/>
+            وارد <span class="guide-code">Settings → Network → Private DNS</span> شوید، گزینه <b>Private DNS provider hostname</b> را بزنید و آدرس Private DNS (مثل <span class="guide-code">dns.radar.game</span>) را کپی و ذخیره کنید.<br/><br/>
+            <b>آیفون (iOS — روی Wi-Fi):</b><br/>
+            وارد <span class="guide-code">Settings → Wi-Fi</span> شوید، روی علامت <b>i</b> کنار مودم بزنید ← <span class="guide-code">Configure DNS → Manual</span> ← آی‌پی اول و دوم را وارد کنید.
           </div>
         </div>
 
         <div class="dns-card">
-          <div class="card-top">
-            <div class="provider-name">🟢 آموزش تنظیم روی Xbox</div>
-            <span class="rank-tag">کنسول</span>
-          </div>
-          <div class="guide-steps">
-            <div class="guide-step">
-              <span class="step-num">1</span>
-              <div>مسیر زیر را در تنظیمات ایکس‌باکس باز کنید:<br/><span class="path-code">Settings → General → Network settings</span></div>
-            </div>
-            <div class="guide-step">
-              <span class="step-num">2</span>
-              <div>وارد <span class="path-code">Advanced settings → DNS settings</span> شوید و حالت <strong>Manual</strong> را انتخاب کنید.</div>
-            </div>
-            <div class="guide-step">
-              <span class="step-num">3</span>
-              <div>آی‌پی اول و دوم را وارد کنید و کنسول را یک بار تست شبکه (Test Connection) بگیرید.</div>
-            </div>
+          <div class="guide-title">🎮 تنظیم روی کنسول (PS5 / Xbox)</div>
+          <div class="guide-body">
+            <b>PS5:</b><br/>
+            <span class="guide-code">Settings → Network → Settings → Set Up Internet Connection</span><br/>
+            روی اینترنت خود دکمه <b>Options</b> بزنید ← <span class="guide-code">Advanced Settings</span> ← بخش DNS روی <b>Manual</b> و Primary / Secondary را وارد کنید.<br/><br/>
+            <b>Xbox:</b><br/>
+            <span class="guide-code">Settings → General → Network settings → Advanced settings → DNS settings → Manual</span>
           </div>
         </div>
 
         <div class="dns-card">
-          <div class="card-top">
-            <div class="provider-name">💻 روش ساده ویندوز (IPv4)</div>
-            <span class="rank-tag">PC</span>
-          </div>
-          <div class="guide-steps">
-            <div class="guide-step">
-              <span class="step-num">1</span>
-              <div>کلیدهای <span class="path-code">Win + R</span> را بزنید، عبارت <span class="path-code">ncpa.cpl</span> را تایپ کنید و Enter بزنید.</div>
-            </div>
-            <div class="guide-step">
-              <span class="step-num">2</span>
-              <div>روی کارت شبکه (Wi-Fi یا Ethernet) راست‌کلیک کرده و <strong>Properties</strong> را بزنید، سپس روی <strong>IPv4</strong> دبل‌کلیک کنید.</div>
-            </div>
-            <div class="guide-step">
-              <span class="step-num">3</span>
-              <div>گزینه <strong>Use the following DNS</strong> را فعال کرده و آی‌پی اول و دوم را وارد و OK کنید.</div>
+          <div class="guide-title">💻 تنظیم روی کامپیوتر (PC + YogaDNS)</div>
+          <div class="guide-body">
+            <b>روش ساده ویندوز:</b><br/>
+            آی‌پی اول و دوم را در تنظیمات IPv4 کارت شبکه وارد کنید.<br/><br/>
+            <b>روش حرفه‌ای (پورت 853 بدون تحریم):</b><br/>
+            برنامه رایگان <b>YogaDNS</b> را نصب کنید، از بخش <span class="guide-code">Configuration → DNS Servers → Add</span> پروتکل را روی <b>DNS over TLS (853)</b> بگذارید و آی‌پی سرویس را وارد کنید.
+            <div style="margin-top: 12px;">
+              <a class="btn-matte-orange" style="width: 100%;" href="https://yogadns.com/download/" target="_blank">⬇️ دانلود مستقیم YogaDNS (ویندوز)</a>
             </div>
           </div>
-        </div>
-
-        <div class="dns-card top-rank">
-          <div class="card-top">
-            <div class="provider-name">🔐 روش حرفه‌ای PC (YogaDNS — پورت 853)</div>
-            <span class="rank-tag">بدون فیلتر</span>
-          </div>
-          <div class="guide-steps">
-            <div class="guide-step">
-              <span class="step-num">1</span>
-              <div>برنامه رایگان <strong>YogaDNS</strong> را نصب کنید و وارد مسیر زیر شوید:<br/><span class="path-code">Configuration → DNS Servers → Add</span></div>
-            </div>
-            <div class="guide-step">
-              <span class="step-num">2</span>
-              <div>پروتکل را روی <strong>DNS over TLS (DoT)</strong> بگذارید، پورت را روی <strong>853</strong> تنظیم کنید و آی‌پی بخش کامپیوتر را وارد کنید.</div>
-            </div>
-            <div class="guide-step">
-              <span class="step-num">3</span>
-              <div>ذخیره کنید و در بخش <span class="path-code">Rules</span> این سرور را به عنوان پیش‌فرض فعال کنید.</div>
-            </div>
-          </div>
-          <button class="btn-matte-orange btn-full" onclick="openExternal('https://yogadns.com/download/')">
-            ⬇️ دانلود مستقیم YogaDNS (ویندوز)
-          </button>
         </div>
       `;
     }
 
-    function renderView() {
+    function renderContent() {
       const list = document.getElementById('cards-list');
-      if (currentTab === 'guides') {
+      if (currentTab === 'guide') {
         list.innerHTML = renderGuides();
         return;
       }
 
-      const sorted = [...PROVIDERS].sort((a, b) => (a.ping ?? 5000) - (b.ping ?? 5000));
+      let filtered = [...PROVIDERS];
+      if (currentTab === 'mobile' && selectedMobileGame !== 'ALL') {
+        filtered = filtered.filter(p => p.games.includes(selectedMobileGame));
+      }
 
-      list.innerHTML = sorted.map((p, idx) => {
+      filtered.sort((a, b) => {
+        const sa = (a.ping ?? 5000) + (a.jitter ?? 0) + ((a.loss ?? 0) * 10);
+        const sb = (b.ping ?? 5000) + (b.jitter ?? 0) + ((b.loss ?? 0) * 10);
+        return sa - sb;
+      });
+
+      list.innerHTML = filtered.map((p, idx) => {
         const st = pingClass(p.ping);
         const isBest = idx === 0 && p.ping !== null && p.ping < 9999;
 
-        let rows = `
+        let metaHtml = '';
+        if (p.ping !== null && p.ping < 9999) {
+          metaHtml += `<span class="meta-badge">Jitter ±${p.jitter}ms</span>`;
+          metaHtml += `<span class="meta-badge">Loss ${p.loss}%</span>`;
+        }
+        if (currentTab === 'mobile') {
+          metaHtml += p.games.map(g => `<span class="game-tag">${g}</span>`).join('');
+        }
+
+        let rows = '';
+        if (currentTab === 'mobile' && p.privateDns) {
+          rows += `
+            <div class="ip-row" onclick="copyText('${p.privateDns}', 'Private DNS ${p.name}')">
+              <div>
+                <div class="ip-label">Private DNS (اندروید — پیشنهادی)</div>
+                <div class="ip-val">${p.privateDns}</div>
+              </div>
+              <span class="copy-chip">کپی</span>
+            </div>
+          `;
+        }
+
+        rows += `
           <div class="ip-row" onclick="copyText('${p.p1}', 'آی‌پی اول ${p.name}')">
             <div>
               <div class="ip-label">آی‌پی اول (Primary)</div>
@@ -661,18 +761,19 @@
                 <span>${st.text}</span>
               </div>
             </div>
+            ${metaHtml ? `<div class="metrics-row">${metaHtml}</div>` : ''}
             <div class="ip-rows">${rows}</div>
           </div>
         `;
       }).join('');
     }
 
-    async function measureUrl(url, timeoutMs = 2200) {
+    async function singleProbe(url, timeoutMs = 1800) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       const start = performance.now();
       try {
-        await fetch(url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now(), {
+        await fetch(url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now() + Math.random(), {
           mode: 'no-cors',
           cache: 'no-store',
           signal: controller.signal
@@ -681,8 +782,31 @@
         return Math.round(performance.now() - start);
       } catch {
         clearTimeout(timer);
-        return 9999;
+        return null;
       }
+    }
+
+    async function measureProvider(p) {
+      const samples = [];
+      const attempts = 3;
+      for (let i = 0; i < attempts; i++) {
+        const lat = await singleProbe(p.probe);
+        if (lat !== null) samples.push(lat);
+      }
+      if (samples.length === 0) {
+        p.ping = 9999;
+        p.jitter = 0;
+        p.loss = 100;
+        return;
+      }
+      const avg = Math.round(samples.reduce((a, b) => a + b, 0) / samples.length);
+      const jitter = samples.length > 1
+        ? Math.round(Math.max(...samples) - Math.min(...samples))
+        : 0;
+      const loss = Math.round(((attempts - samples.length) / attempts) * 100);
+      p.ping = avg;
+      p.jitter = jitter;
+      p.loss = loss;
     }
 
     async function runLiveScan() {
@@ -692,35 +816,59 @@
       const status = document.getElementById('scan-status');
       btn.disabled = true;
       btn.textContent = '⏳ در حال تست...';
-      status.innerHTML = 'در حال اندازه‌گیری پینگ لحظه‌ای...<br/><strong>لطفاً صبر کنید</strong>';
+      status.innerHTML = 'در حال سنجش پینگ، جیتر و پکت‌لاس...<br/><strong>لطفاً صبر کنید</strong>';
 
       await Promise.all(PROVIDERS.map(async (p) => {
-        const t1 = await measureUrl(p.probe);
-        p.ping = t1;
-        if (currentTab !== 'guides') renderView();
+        await measureProvider(p);
+        renderContent();
       }));
 
       isScanning = false;
       btn.disabled = false;
       btn.textContent = '🔄 تست مجدد';
       const now = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
-      status.innerHTML = `تست روی اینترنت شما کامل شد<br/><strong>مرتب‌شده از کمترین پینگ (${now})</strong>`;
+      status.innerHTML = `تست حرفه‌ای روی اینترنت شما کامل شد<br/><strong>مرتب‌شده بر اساس بهترین پایداری (${now})</strong>`;
       if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-      if (currentTab !== 'guides') renderView();
+      renderContent();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
     }
 
     function copyText(text, label) {
-      navigator.clipboard.writeText(text).then(() => {
+      const onSuccess = () => {
         if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-        const toast = document.getElementById('toast');
-        toast.textContent = `✅ ${label} کپی شد!`;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 1800);
-      });
+        showToast(`✅ ${label} کپی شد!`);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+      } else {
+        fallbackCopy(text, onSuccess);
+      }
     }
 
-    renderView();
-    setTimeout(runLiveScan, 400);
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        cb();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    renderContent();
+    setTimeout(runLiveScan, 350);
   </script>
 </body>
 </html>
