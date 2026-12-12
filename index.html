@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Club Game — DNS Live Scanner</title>
+  <title>DNS club — Live Scanner</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
   <style>
@@ -82,6 +82,8 @@
       font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.2px;
+      direction: ltr;
+      text-align: right;
     }
 
     .brand-sub {
@@ -101,7 +103,7 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       font-size: 11px;
-      color: var(--orange-soft);
+      color: var(--text-main);
       font-weight: 600;
     }
 
@@ -109,9 +111,15 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--orange);
-      box-shadow: 0 0 8px var(--orange);
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
       animation: pulse 1.6s infinite;
+    }
+
+    .live-badge.offline .pulse-dot {
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red);
+      animation: none;
     }
 
     @keyframes pulse {
@@ -464,13 +472,13 @@
       <div class="brand">
         <div class="brand-icon">⚡</div>
         <div>
-          <div class="brand-title">کلاب گیم DNS</div>
+          <div class="brand-title">DNS club</div>
           <div class="brand-sub" id="user-greeting">تست پینگ لحظه‌ای روی اینترنت شما</div>
         </div>
       </div>
-      <div class="live-badge">
+      <div class="live-badge" id="live-badge">
         <span class="pulse-dot"></span>
-        <span>آنلاین</span>
+        <span id="live-status-text">آنلاین</span>
       </div>
     </div>
 
@@ -527,6 +535,18 @@
         document.getElementById('user-greeting').textContent = `سلام ${user.first_name} • تست زنده روی اینترنتت`;
       }
     }
+
+    function updateOnlineStatus() {
+      const badge = document.getElementById('live-badge');
+      const txt = document.getElementById('live-status-text');
+      const isOnline = navigator.onLine;
+      badge.classList.toggle('offline', !isOnline);
+      txt.textContent = isOnline ? 'آنلاین' : 'آفلاین';
+    }
+
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
 
     const PROVIDERS = [
       {
@@ -812,6 +832,7 @@
     async function runLiveScan() {
       if (isScanning) return;
       isScanning = true;
+      updateOnlineStatus();
       const btn = document.getElementById('scan-btn');
       const status = document.getElementById('scan-status');
       btn.disabled = true;
