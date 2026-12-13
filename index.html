@@ -360,6 +360,48 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
+
+  <style id="ep-layout-fix">
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+    }
+    .container, .card {
+      max-width: 100% !important;
+      overflow-x: hidden !important;
+    }
+    #epGrid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 7px !important;
+      width: 100% !important;
+      margin: 10px 0 12px !important;
+    }
+    #epGrid > * {
+      min-width: 0 !important;
+      width: 100% !important;
+      padding: 8px 9px !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 4px 6px !important;
+      font-size: 11px !important;
+      line-height: 1.35 !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+    }
+    #epGrid > * span, #epGrid > * div {
+      max-width: 100% !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+    .code-box {
+      max-width: 100% !important;
+      overflow-x: auto !important;
+    }
+  </style>
 </head>
 <body>
   <div id="toast" class="toast">کپی شد</div>
