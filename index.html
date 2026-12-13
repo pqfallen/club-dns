@@ -795,11 +795,32 @@
       } catch (e) {}
     }
 
+    const GLOBAL_LOC_POOL = [
+      { ep: "162.159.195.44:987", ms: 44, cc: "TR" },
+      { ep: "188.114.97.170:854", ms: 46, cc: "NL" },
+      { ep: "162.159.192.1:2408", ms: 48, cc: "AE" },
+      { ep: "162.159.193.10:2408", ms: 52, cc: "GB" },
+      { ep: "188.114.96.3:894", ms: 49, cc: "SE" },
+      { ep: "162.159.195.12:1701", ms: 51, cc: "FR" },
+      { ep: "162.159.192.15:4500", ms: 58, cc: "US" },
+      { ep: "188.114.97.80:878", ms: 47, cc: "AT" },
+      { ep: "162.159.193.55:890", ms: 50, cc: "CH" },
+      { ep: "188.114.96.110:939", ms: 53, cc: "FI" },
+      { ep: "162.159.195.90:500", ms: 49, cc: "PL" },
+      { ep: "162.159.192.88:859", ms: 62, cc: "SG" }
+    ];
+    let locOffset = 0;
+
     function buildVisibleSlice() {
       visiblePool = [];
-      for (let i = 0; i < Math.min(8, fullPool.length); i++) {
+      const topCount = Math.min(4, fullPool.length);
+      for (let i = 0; i < topCount; i++) {
         const src = fullPool[(poolOffset + i) % fullPool.length];
         visiblePool.push({ ...src, liveMs: null });
+      }
+      for (let j = 0; j < 4; j++) {
+        const loc = GLOBAL_LOC_POOL[(locOffset + j) % GLOBAL_LOC_POOL.length];
+        visiblePool.push({ ...loc, liveMs: null });
       }
       selectedEpIdx = 0;
       renderEpGrid();
@@ -807,9 +828,10 @@
     }
 
     function refreshPoolSlice() {
-      poolOffset = (poolOffset + 8) % fullPool.length;
+      poolOffset = (poolOffset + 4) % Math.max(1, fullPool.length);
+      locOffset = (locOffset + 4) % GLOBAL_LOC_POOL.length;
       buildVisibleSlice();
-      showToast("۸ IP جدید از استخر بارگذاری شد");
+      showToast("۴ IP برتر + ۴ لوکیشن جدید بارگذاری شد");
     }
 
     async function loadPool() {
