@@ -471,7 +471,7 @@
         <div class="fmt-grid-3">
           <button class="fmt-card active" data-fmt="streisand" onclick="selectFmt('streisand')">
             <span class="ico-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-            <div class="fmt-name" id="lbl-streisand">Streisand / V2Box</div>
+            <div class="fmt-name" id="lbl-streisand">Streisand</div>
             <div class="fmt-tag">Xray JSON + Noise</div>
           </button>
           <button class="fmt-card" data-fmt="hiddify" onclick="selectFmt('hiddify')">
@@ -795,32 +795,21 @@
       } catch (e) {}
     }
 
-    const GLOBAL_LOC_POOL = [
-      { ep: "162.159.195.44:987", ms: 44, cc: "TR" },
-      { ep: "188.114.97.170:854", ms: 46, cc: "NL" },
-      { ep: "162.159.192.1:2408", ms: 48, cc: "AE" },
-      { ep: "162.159.193.10:2408", ms: 52, cc: "GB" },
-      { ep: "188.114.96.3:894", ms: 49, cc: "SE" },
-      { ep: "162.159.195.12:1701", ms: 51, cc: "FR" },
-      { ep: "162.159.192.15:4500", ms: 58, cc: "US" },
-      { ep: "188.114.97.80:878", ms: 47, cc: "AT" },
-      { ep: "162.159.193.55:890", ms: 50, cc: "CH" },
-      { ep: "188.114.96.110:939", ms: 53, cc: "FI" },
-      { ep: "162.159.195.90:500", ms: 49, cc: "PL" },
-      { ep: "162.159.192.88:859", ms: 62, cc: "SG" }
-    ];
-    let locOffset = 0;
-
     function buildVisibleSlice() {
       visiblePool = [];
+      if (!fullPool.length) return;
       const topCount = Math.min(4, fullPool.length);
       for (let i = 0; i < topCount; i++) {
         const src = fullPool[(poolOffset + i) % fullPool.length];
         visiblePool.push({ ...src, liveMs: null });
       }
-      for (let j = 0; j < 4; j++) {
-        const loc = GLOBAL_LOC_POOL[(locOffset + j) % GLOBAL_LOC_POOL.length];
-        visiblePool.push({ ...loc, liveMs: null });
+      const used = new Set(visiblePool.map(x => x.ep));
+      const diverse = fullPool.filter(x => !used.has(x.ep) && !x.ep.startsWith("188.114.98.") && !x.ep.startsWith("188.114.99."));
+      const fallback = fullPool.filter(x => !used.has(x.ep));
+      const extraSrc = diverse.length >= 4 ? diverse : [...diverse, ...fallback.filter(x => !diverse.includes(x))];
+      for (let j = 0; j < 4 && j < extraSrc.length; j++) {
+        const item = extraSrc[(poolOffset + j) % extraSrc.length];
+        visiblePool.push({ ...item, liveMs: null });
       }
       selectedEpIdx = 0;
       renderEpGrid();
@@ -829,9 +818,8 @@
 
     function refreshPoolSlice() {
       poolOffset = (poolOffset + 4) % Math.max(1, fullPool.length);
-      locOffset = (locOffset + 4) % GLOBAL_LOC_POOL.length;
       buildVisibleSlice();
-      showToast("۴ IP برتر + ۴ لوکیشن جدید بارگذاری شد");
+      showToast("۸ IP جدید از استخر واقعی بارگذاری شد");
     }
 
     async function loadPool() {
@@ -913,10 +901,10 @@
     }
 
     const OS_APPS = {
-      ios:     { streisand: "Streisand / V2Box", hiddify: "Hiddify / Karing", wireguard: "Shadowrocket", amnezia: "AmneziaWG" },
-      android: { streisand: "v2rayNG / V2Box",   hiddify: "Hiddify / MahsaNG", wireguard: "NekoBox / Oblivion", amnezia: "AmneziaWG" },
+      ios:     { streisand: "Streisand", hiddify: "Hiddify / Karing", wireguard: "Shadowrocket", amnezia: "AmneziaWG" },
+      android: { streisand: "v2rayNG",   hiddify: "Hiddify / MahsaNG", wireguard: "NekoBox / Oblivion", amnezia: "AmneziaWG" },
       windows: { streisand: "v2rayN / Happ",     hiddify: "Hiddify / Karing", wireguard: "NekoRay / WG", amnezia: "AmneziaWG" },
-      macos:   { streisand: "V2Box / FoXray",    hiddify: "Hiddify / Karing", wireguard: "Shadowrocket / WG", amnezia: "AmneziaWG" }
+      macos:   { streisand: "FoXray",    hiddify: "Hiddify / Karing", wireguard: "Shadowrocket / WG", amnezia: "AmneziaWG" }
     };
 
     function selectDevice(dev) {
