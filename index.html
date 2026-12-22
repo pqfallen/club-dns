@@ -13,10 +13,16 @@
       --bg-card-soft: rgba(15, 23, 42, 0.62);
       --bg-input: rgba(7, 11, 20, 0.72);
       --border: rgba(148, 163, 184, 0.14);
-      --border-cyan: rgba(34, 211, 238, 0.30);
+      --border-orange: rgba(249, 115, 22, 0.34);
+      --border-amber: rgba(251, 146, 60, 0.32);
+      --border-cyan: rgba(249, 115, 22, 0.34);
       --border-emerald: rgba(16, 185, 129, 0.32);
-      --cyan: #22D3EE;
-      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --orange: #F97316;
+      --orange-light: #FB923C;
+      --orange-deep: #EA580C;
+      --orange-soft: rgba(249, 115, 22, 0.14);
+      --cyan: #F97316;
+      --cyan-soft: rgba(249, 115, 22, 0.14);
       --emerald: #10B981;
       --emerald-soft: rgba(16, 185, 129, 0.13);
       --amber: #F59E0B;
@@ -30,7 +36,7 @@
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --shadow-glow: 0 12px 32px -12px rgba(34, 211, 238, 0.18), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 12px 32px -12px rgba(249, 115, 22, 0.22), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Tahoma, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -62,8 +68,8 @@
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(60% 35% at 85% 0%, rgba(34, 211, 238, 0.12) 0%, transparent 70%),
-        radial-gradient(55% 32% at 12% 12%, rgba(16, 185, 129, 0.10) 0%, transparent 70%),
+        radial-gradient(60% 35% at 85% 0%, rgba(249, 115, 22, 0.14) 0%, transparent 70%),
+        radial-gradient(55% 32% at 12% 12%, rgba(234, 88, 12, 0.10) 0%, transparent 70%),
         linear-gradient(180deg, #070B14 0%, #090F1D 100%);
     }
 
@@ -77,7 +83,7 @@
     }
 
     button:focus-visible, summary:focus-visible, a:focus-visible {
-      outline: 2px solid var(--cyan);
+      outline: 2px solid var(--orange);
       outline-offset: 2px;
     }
 
@@ -131,10 +137,10 @@
       border-radius: 11px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(16, 185, 129, 0.20));
-      border: 1px solid var(--border-cyan);
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.24), rgba(234, 88, 12, 0.18));
+      border: 1px solid var(--border-orange);
       flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
+      box-shadow: 0 0 18px rgba(249, 115, 22, 0.20);
     }
 
     .brand-text {
@@ -153,7 +159,7 @@
     }
 
     .brand-title .accent {
-      color: var(--cyan);
+      color: var(--orange-light);
     }
 
     .brand-sub {
@@ -235,8 +241,8 @@
 
     .card-hero {
       background:
-        linear-gradient(160deg, rgba(34, 211, 238, 0.09) 0%, rgba(17, 24, 39, 0.86) 45%, rgba(16, 185, 129, 0.08) 100%);
-      border: 1px solid var(--border-cyan);
+        linear-gradient(160deg, rgba(249, 115, 22, 0.10) 0%, rgba(17, 24, 39, 0.86) 45%, rgba(234, 88, 12, 0.08) 100%);
+      border: 1px solid var(--border-orange);
       box-shadow: var(--shadow-glow);
     }
 
@@ -261,16 +267,16 @@
       border-radius: 10px;
       display: grid;
       place-items: center;
-      background: var(--cyan-soft);
-      border: 1px solid rgba(34, 211, 238, 0.22);
-      color: var(--cyan);
+      background: var(--orange-soft);
+      border: 1px solid rgba(249, 115, 22, 0.26);
+      color: var(--orange-light);
       flex-shrink: 0;
     }
 
     .icon-box.emerald {
-      background: var(--emerald-soft);
-      border-color: rgba(16, 185, 129, 0.24);
-      color: var(--emerald);
+      background: rgba(251, 146, 60, 0.13);
+      border-color: rgba(251, 146, 60, 0.26);
+      color: var(--orange-light);
     }
 
     .icon-box.amber {
@@ -306,9 +312,9 @@
     }
 
     .badge-cyan {
-      background: var(--cyan-soft);
-      border: 1px solid rgba(34, 211, 238, 0.26);
-      color: #67E8F9;
+      background: var(--orange-soft);
+      border: 1px solid rgba(249, 115, 22, 0.30);
+      color: #FDBA74;
     }
 
     .badge-emerald {
@@ -351,7 +357,7 @@
     }
 
     .greeting-name span {
-      color: var(--cyan);
+      color: var(--orange-light);
     }
 
     .greeting-desc {
@@ -394,8 +400,8 @@
     }
 
     .mini-dot.cyan {
-      background: var(--cyan);
-      box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+      background: var(--orange);
+      box-shadow: 0 0 8px rgba(249, 115, 22, 0.75);
     }
 
     /* IP Hero Status Box */
@@ -462,8 +468,8 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--emerald), var(--cyan));
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+      background: linear-gradient(90deg, var(--orange-deep), var(--orange), var(--orange-light));
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.45);
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -493,9 +499,9 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #06B6D4 0%, #10B981 100%);
-      color: #031117;
-      box-shadow: 0 8px 22px -6px rgba(34, 211, 238, 0.45);
+      background: linear-gradient(135deg, #FB923C 0%, #F97316 55%, #EA580C 100%);
+      color: #070B14;
+      box-shadow: 0 8px 22px -6px rgba(249, 115, 22, 0.48);
     }
 
     .btn-hero {
@@ -504,15 +510,15 @@
     }
 
     .btn-cyan-outline {
-      background: var(--cyan-soft);
-      border: 1px solid var(--border-cyan);
-      color: #67E8F9;
+      background: var(--orange-soft);
+      border: 1px solid var(--border-orange);
+      color: #FDBA74;
     }
 
     .btn-emerald-outline {
-      background: var(--emerald-soft);
-      border: 1px solid var(--border-emerald);
-      color: #6EE7B7;
+      background: rgba(251, 146, 60, 0.12);
+      border: 1px solid var(--border-amber);
+      color: #FED7AA;
     }
 
     .btn-ghost {
@@ -587,9 +593,9 @@
       padding: 6px 11px;
       min-height: 32px;
       border-radius: 9px;
-      background: var(--cyan-soft);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      color: #67E8F9;
+      background: var(--orange-soft);
+      border: 1px solid rgba(249, 115, 22, 0.30);
+      color: #FDBA74;
       font-size: 11.5px;
       font-weight: 700;
       display: inline-flex;
@@ -600,7 +606,7 @@
     }
 
     .copy-btn:active {
-      background: rgba(34, 211, 238, 0.24);
+      background: rgba(249, 115, 22, 0.25);
     }
 
     .copy-btn:disabled {
@@ -661,7 +667,7 @@
 
     .disclosure-btn[aria-expanded="true"] .chevron {
       transform: rotate(180deg);
-      color: var(--cyan);
+      color: var(--orange-light);
     }
 
     .disclosure-body {
@@ -727,7 +733,7 @@
 
     .mini-ip-tag {
       font-size: 10px;
-      color: var(--cyan);
+      color: var(--orange-light);
       font-weight: 700;
       flex-shrink: 0;
     }
@@ -741,7 +747,7 @@
       padding: 12px 14px;
       border-radius: var(--radius-lg);
       background: linear-gradient(135deg, rgba(17, 24, 39, 0.88), rgba(15, 23, 42, 0.82));
-      border: 1px solid var(--border-emerald);
+      border: 1px solid var(--border-orange);
     }
 
     .wallet-info {
@@ -759,7 +765,7 @@
     .wallet-amount {
       font-size: 15px;
       font-weight: 800;
-      color: #6EE7B7;
+      color: #FDBA74;
     }
 
     .plan-card {
@@ -769,8 +775,8 @@
     }
 
     .plan-card.featured {
-      border-color: var(--border-cyan);
-      background: linear-gradient(170deg, rgba(34, 211, 238, 0.08) 0%, rgba(17, 24, 39, 0.82) 55%);
+      border-color: var(--border-orange);
+      background: linear-gradient(170deg, rgba(249, 115, 22, 0.10) 0%, rgba(17, 24, 39, 0.84) 55%);
     }
 
     .plan-features {
@@ -815,9 +821,9 @@
     }
 
     .tier-opt.active {
-      background: var(--cyan-soft);
-      color: #67E8F9;
-      border: 1px solid rgba(34, 211, 238, 0.25);
+      background: var(--orange-soft);
+      color: #FDBA74;
+      border: 1px solid rgba(249, 115, 22, 0.28);
     }
 
     /* Volume Slider for Tunneled VPN */
@@ -842,13 +848,13 @@
     .slider-gb {
       font-size: 16px;
       font-weight: 800;
-      color: #67E8F9;
+      color: var(--orange-light);
     }
 
     .slider-price {
       font-size: 14px;
       font-weight: 800;
-      color: #6EE7B7;
+      color: #FDBA74;
     }
 
     .range-wrap {
@@ -875,9 +881,9 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: var(--cyan);
+      background: var(--orange);
       border: 2px solid #070B14;
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.28);
       cursor: pointer;
     }
 
@@ -885,14 +891,14 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: var(--cyan);
+      background: var(--orange);
       border: 2px solid #070B14;
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.28);
       cursor: pointer;
     }
 
     .range-input:focus-visible {
-      outline: 2px solid var(--cyan);
+      outline: 2px solid var(--orange);
       outline-offset: 4px;
     }
 
@@ -971,8 +977,8 @@
     }
 
     .ping-val.mid {
-      background: var(--cyan-soft);
-      color: #67E8F9;
+      background: var(--orange-soft);
+      color: #FDBA74;
     }
 
     .ping-val.warn {
@@ -1024,14 +1030,14 @@
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 6px;
-      background: var(--cyan-soft);
-      color: #67E8F9;
+      background: var(--orange-soft);
+      color: #FDBA74;
       flex-shrink: 0;
     }
 
     .acc-trigger[aria-expanded="true"] .chevron {
       transform: rotate(180deg);
-      color: var(--cyan);
+      color: var(--orange-light);
     }
 
     .acc-panel {
@@ -1066,9 +1072,9 @@
       width: 20px;
       height: 20px;
       border-radius: 6px;
-      background: var(--cyan-soft);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      color: var(--cyan);
+      background: var(--orange-soft);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      color: var(--orange-light);
       font-size: 11px;
       font-weight: 800;
       display: grid;
@@ -1118,8 +1124,8 @@
     }
 
     .nav-item.active {
-      color: var(--cyan);
-      background: rgba(34, 211, 238, 0.10);
+      color: var(--orange-light);
+      background: rgba(249, 115, 22, 0.12);
     }
 
     .nav-item.active svg {
@@ -1137,7 +1143,7 @@
       padding: 10px 16px;
       border-radius: 12px;
       background: rgba(15, 23, 42, 0.96);
-      border: 1px solid var(--border-cyan);
+      border: 1px solid var(--border-orange);
       color: var(--text);
       font-size: 12.5px;
       font-weight: 600;
@@ -1167,7 +1173,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
           </svg>
         </div>
