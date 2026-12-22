@@ -820,6 +820,99 @@
       border: 1px solid rgba(34, 211, 238, 0.25);
     }
 
+    /* Volume Slider for Tunneled VPN */
+    .slider-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slider-gb {
+      font-size: 16px;
+      font-weight: 800;
+      color: #67E8F9;
+    }
+
+    .slider-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: #6EE7B7;
+    }
+
+    .range-wrap {
+      direction: ltr;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #070B14;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+      cursor: pointer;
+    }
+
+    .range-input::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #070B14;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+      cursor: pointer;
+    }
+
+    .range-input:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .slider-bonus-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
     /* Tools Tab: Ping Monitor & Accordion */
     .tip-banner {
       display: flex;
@@ -1370,8 +1463,91 @@
           <button type="button" id="btnTopupWallet" class="btn btn-emerald-outline btn-sm">+ شارژ اعتبار</button>
         </div>
 
-        <!-- Plan 1: Smart DNS اشتراکی -->
+        <!-- Plan 1: VPN تونل‌شده حجمی -->
         <article class="card plan-card featured">
+          <div class="card-head" style="margin-bottom:0;">
+            <div class="card-title-wrap">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M12 8v4"/>
+                  <path d="M12 16h.01"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">VPN تونل‌شده حجمی</h2>
+                <p class="card-subtitle">۱ ماهه، بدون محدودیت کاربر · هر گیگ ۷,۰۰۰ تومان</p>
+              </div>
+            </div>
+            <span id="tunnelBonusBadge" class="badge badge-amber" style="display:none;">+۱۰٪ حجم هدیه رایگان</span>
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-head">
+              <span id="tunnelGbText" class="slider-gb num">۵۰ گیگابایت</span>
+              <span id="tunnelPriceText" class="slider-price num">۳۵۰,۰۰۰ تومان</span>
+            </div>
+            <div class="range-wrap">
+              <label for="vpnTunnelSlider" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">انتخاب حجم اشتراک VPN تونل‌شده</label>
+              <input id="vpnTunnelSlider" class="range-input" type="range" min="10" max="200" step="10" value="50" />
+              <div class="slider-scale ltr mono">
+                <span>10 GB</span>
+                <span>100 GB (+10%)</span>
+                <span>200 GB</span>
+              </div>
+            </div>
+            <div class="slider-bonus-row">
+              <span id="tunnelTotalHint">از ۱۰۰ گیگ به بالا +۱۰٪ حجم هدیه رایگان دریافت کنید</span>
+              <span id="tunnelPerGb" class="num">۷,۰۰۰ تومان / گیگ</span>
+            </div>
+          </div>
+
+          <ul class="plan-features">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>پایداری حداکثری روی همراه اول، ایرانسل، فیبر و سرویس‌های AI</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>اعتبار ۱ ماهه بدون محدودیت تعداد کاربر همزمان</span>
+            </li>
+          </ul>
+          <button type="button" id="btnBuyTunnelVpn" class="btn btn-primary">خرید ۵۰ گیگ VPN تونل‌شده (۳۵۰,۰۰۰ تومان)</button>
+        </article>
+
+        <!-- Plan 2: VPN مستقیم نامحدود -->
+        <article class="card plan-card">
+          <div class="card-head" style="margin-bottom:0;">
+            <div class="card-title-wrap">
+              <div class="icon-box emerald" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M2 12h20"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">VPN مستقیم نامحدود</h2>
+                <p class="card-subtitle">ترکیه + سوئد، ۲ کاربره، ۱ ماهه — ۵۵۰,۰۰۰ تومان</p>
+              </div>
+            </div>
+            <span class="badge badge-emerald">🎁 ۱ ماه Smart DNS رایگان هدیه</span>
+          </div>
+          <ul class="plan-features">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>حجم نامحدود با لوکیشن همزمان ترکیه و سوئد برای ۲ کاربر</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>همراه با ۱ ماه اشتراک Smart DNS رایگان هدیه برای کنسول و PC</span>
+            </li>
+          </ul>
+          <button type="button" id="btnBuyDirectUnlim" class="btn btn-cyan-outline">خرید VPN مستقیم نامحدود (۵۵۰,۰۰۰ تومان)</button>
+        </article>
+
+        <!-- Plan 3: Smart DNS اشتراکی -->
+        <article class="card plan-card">
           <div class="card-head" style="margin-bottom:0;">
             <div class="card-title-wrap">
               <div class="icon-box" aria-hidden="true">
@@ -1396,10 +1572,10 @@
               <span>دانلود بازی با سرعت کامل خط (صفر مصرف ترافیک)</span>
             </li>
           </ul>
-          <button type="button" class="btn btn-primary" data-buy-plan="smart_dns_30d">خرید اشتراک Smart DNS</button>
+          <button type="button" class="btn btn-cyan-outline" data-buy-plan="smart_dns_30d">خرید اشتراک Smart DNS</button>
         </article>
 
-        <!-- Plan 2: VIP تونل گیمینگ UDP -->
+        <!-- Plan 4: VIP تونل گیمینگ UDP -->
         <article class="card plan-card">
           <div class="card-head" style="margin-bottom:0;">
             <div class="card-title-wrap">
@@ -1428,36 +1604,6 @@
           <button type="button" class="btn btn-emerald-outline" data-buy-plan="vip_gaming_udp">خرید تونل VIP گیمینگ</button>
         </article>
 
-        <!-- Plan 3: VPN (اقتصادی / VIP تونل‌شده) -->
-        <article class="card plan-card">
-          <div class="card-head" style="margin-bottom:0;">
-            <div class="card-title-wrap">
-              <div class="icon-box" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <path d="M12 8v4"/>
-                  <path d="M12 16h.01"/>
-                </svg>
-              </div>
-              <div>
-                <h2 class="card-title">اشتراک VPN (اقتصادی / VIP تونل‌شده)</h2>
-                <p class="card-subtitle">دسترسی پایدار برای تمام اپراتورها و هوش مصنوعی</p>
-              </div>
-            </div>
-          </div>
-          <div class="tier-switch" role="group" aria-label="انتخاب نوع اشتراک VPN">
-            <button type="button" class="tier-opt active" data-vpn-tier="vpn_eco">اقتصادی مستقیم</button>
-            <button type="button" class="tier-opt" data-vpn-tier="vpn_vip">VIP تونل‌شده</button>
-          </div>
-          <ul class="plan-features">
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span id="vpnTierDesc">مسیر مستقیم اقتصادی با سرعت بالا و پشتیبانی وب/موبایل</span>
-            </li>
-          </ul>
-          <button type="button" id="btnBuyVpn" class="btn btn-cyan-outline">خرید اشتراک VPN اقتصادی</button>
-        </article>
-
         <!-- Referral Card -->
         <div class="card">
           <div class="card-head">
@@ -1472,7 +1618,7 @@
               </div>
               <div>
                 <h2 class="card-title">دعوت از دوستان</h2>
-                <p class="card-subtitle">با دعوت هر دوست، اعتبار هدیه دریافت کنید</p>
+                <p class="card-subtitle">با اولین خرید هر دوستت، ۵ گیگ حجم تونل رایگان هدیه بگیر!</p>
               </div>
             </div>
           </div>
@@ -1480,7 +1626,7 @@
           <div class="copy-box" style="margin-bottom:10px;">
             <div class="copy-info">
               <div class="copy-label">لینک اختصاصی دعوت شما</div>
-              <div id="refLinkVal" class="copy-val ltr mono">https://dns.pavex30.cfd/#ref=GUEST</div>
+              <div id="refLinkVal" class="copy-val ltr mono">https://club-app.pqfallen.workers.dev/#ref=GUEST</div>
             </div>
           </div>
 
@@ -1699,7 +1845,6 @@
       ];
 
       let toastTimer = null;
-      let selectedVpnTier = "vpn_eco";
       let isPinging = false;
 
       function toPersianDigits(val) {
@@ -1815,7 +1960,7 @@
           if (state.botUsername) {
             state.refUrl = "https://t.me/" + encodeURIComponent(state.botUsername) + "?start=" + encodeURIComponent(state.refCode);
           } else {
-            state.refUrl = "https://dns.pavex30.cfd/#ref=" + encodeURIComponent(state.refCode);
+            state.refUrl = "https://club-app.pqfallen.workers.dev/#ref=" + encodeURIComponent(state.refCode);
           }
         }
         return state;
@@ -2123,28 +2268,71 @@
           });
         });
 
-        /* VPN Tier Switcher */
-        const tierButtons = document.querySelectorAll("[data-vpn-tier]");
-        const tierDesc = document.getElementById("vpnTierDesc");
-        const buyVpnBtn = document.getElementById("btnBuyVpn");
+        /* Tunneled VPN Volume Slider (10..200 GB, step 10, 7,000 Toman/GB, +10% bonus >= 100 GB) */
+        const tunnelSlider = document.getElementById("vpnTunnelSlider");
+        const tunnelGbText = document.getElementById("tunnelGbText");
+        const tunnelPriceText = document.getElementById("tunnelPriceText");
+        const tunnelBonusBadge = document.getElementById("tunnelBonusBadge");
+        const tunnelTotalHint = document.getElementById("tunnelTotalHint");
+        const buyTunnelBtn = document.getElementById("btnBuyTunnelVpn");
+        const PRICE_PER_GB = 7000;
 
-        tierButtons.forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            selectedVpnTier = btn.getAttribute("data-vpn-tier") || "vpn_eco";
-            tierButtons.forEach(function (b) { b.classList.toggle("active", b === btn); });
-            if (selectedVpnTier === "vpn_vip") {
-              if (tierDesc) tierDesc.textContent = "مسیر VIP تونل‌شده با پایداری حداکثری برای همراه اول، ایرانسل و سرویس‌های AI";
-              if (buyVpnBtn) buyVpnBtn.textContent = "خرید اشتراک VPN VIP تونل‌شده";
-            } else {
-              if (tierDesc) tierDesc.textContent = "مسیر مستقیم اقتصادی با سرعت بالا و پشتیبانی وب/موبایل";
-              if (buyVpnBtn) buyVpnBtn.textContent = "خرید اشتراک VPN اقتصادی";
-            }
+        const getTunnelState = function () {
+          const rawGb = tunnelSlider ? Number(tunnelSlider.value) : 50;
+          const gb = Math.max(10, Math.min(200, Math.round(rawGb / 10) * 10));
+          const bonusGb = gb >= 100 ? Math.round(gb * 0.1) : 0;
+          const priceToman = gb * PRICE_PER_GB;
+          return { gb: gb, bonusGb: bonusGb, priceToman: priceToman };
+        };
+
+        const renderTunnelCalc = function () {
+          const calc = getTunnelState();
+          const totalGb = calc.gb + calc.bonusGb;
+          if (tunnelGbText) {
+            tunnelGbText.textContent = calc.bonusGb > 0
+              ? toPersianDigits(calc.gb) + " + " + toPersianDigits(calc.bonusGb) + " گیگ هدیه"
+              : toPersianDigits(calc.gb) + " گیگابایت";
+          }
+          if (tunnelPriceText) tunnelPriceText.textContent = formatToman(calc.priceToman);
+          if (tunnelBonusBadge) {
+            tunnelBonusBadge.style.display = calc.bonusGb > 0 ? "inline-flex" : "none";
+          }
+          if (tunnelTotalHint) {
+            tunnelTotalHint.textContent = calc.bonusGb > 0
+              ? "حجم کل دریافتی: " + toPersianDigits(totalGb) + " گیگابایت (+۱۰٪ هدیه فعال شد)"
+              : "از ۱۰۰ گیگ به بالا +۱۰٪ حجم هدیه رایگان دریافت کنید";
+          }
+          if (buyTunnelBtn) {
+            buyTunnelBtn.textContent = "خرید " + toPersianDigits(totalGb) + " گیگ VPN تونل‌شده (" + formatToman(calc.priceToman) + ")";
+          }
+        };
+
+        if (tunnelSlider) {
+          tunnelSlider.addEventListener("input", renderTunnelCalc);
+          renderTunnelCalc();
+        }
+
+        if (buyTunnelBtn) {
+          buyTunnelBtn.addEventListener("click", function () {
+            const calc = getTunnelState();
+            tgSend({
+              action: "buy_plan",
+              plan: "vpn_tunnel",
+              gb: calc.gb,
+              bonus_gb: calc.bonusGb,
+              price_toman: calc.priceToman
+            });
           });
-        });
+        }
 
-        if (buyVpnBtn) {
-          buyVpnBtn.addEventListener("click", function () {
-            tgSend({ action: "buy_plan", plan: selectedVpnTier });
+        const buyDirectUnlimBtn = document.getElementById("btnBuyDirectUnlim");
+        if (buyDirectUnlimBtn) {
+          buyDirectUnlimBtn.addEventListener("click", function () {
+            tgSend({
+              action: "buy_plan",
+              plan: "vpn_direct_unlim",
+              price_toman: 550000
+            });
           });
         }
 
