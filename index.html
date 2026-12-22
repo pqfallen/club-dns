@@ -2,1128 +2,2208 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DNS club — Gaming Suite</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070B14" />
+  <title>DNSclub — پنل هوشمند گیمینگ</title>
   <script src="./telegram-web-app.js"></script>
-  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07080b;
-      --surface: rgba(16, 18, 24, 0.88);
-      --surface-2: rgba(22, 25, 34, 0.92);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --accent: #ff6b00;
-      --accent-soft: #ff9447;
-      --accent-dim: rgba(255, 107, 0, 0.14);
-      --accent-border: rgba(255, 107, 0, 0.42);
-      --text: #f4f6fa;
-      --muted: #8b94a5;
-      --good: #22c55e;
-      --warn: #f59e0b;
-      --bad: #ef4444;
+      --bg: #070B14;
+      --bg-card: rgba(17, 24, 39, 0.78);
+      --bg-card-soft: rgba(15, 23, 42, 0.62);
+      --bg-input: rgba(7, 11, 20, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-cyan: rgba(34, 211, 238, 0.30);
+      --border-emerald: rgba(16, 185, 129, 0.32);
+      --cyan: #22D3EE;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.13);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #FB7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-glow: 0 12px 32px -12px rgba(34, 211, 238, 0.18), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Tahoma, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 85% 0%, rgba(255, 107, 0, 0.14), transparent 40%),
-        radial-gradient(circle at 10% 90%, rgba(255, 148, 71, 0.07), transparent 42%),
-        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-      background-attachment: fixed;
       color: var(--text);
-      min-height: 100vh;
-      padding: 12px 12px 92px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: contain;
     }
 
-    .container { max-width: 480px; margin: 0 auto; }
-
-    /* Icon Badge */
-    .ico-box {
-      width: 28px; height: 28px; border-radius: 8px;
-      background: var(--accent-dim); border: 1px solid rgba(255,107,0,0.28);
-      display: grid; place-items: center; color: var(--accent-soft); flex-shrink: 0;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 35% at 85% 0%, rgba(34, 211, 238, 0.12) 0%, transparent 70%),
+        radial-gradient(55% 32% at 12% 12%, rgba(16, 185, 129, 0.10) 0%, transparent 70%),
+        linear-gradient(180deg, #070B14 0%, #090F1D 100%);
     }
 
-    /* VPN Alert Bar */
-    .vpn-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 9px 12px; border-radius: 12px; margin-bottom: 12px;
-      background: rgba(255, 107, 0, 0.10);
-      border: 1px solid rgba(255, 107, 0, 0.30);
-      font-size: 11.5px; color: #ffd4b3;
-    }
-    .vpn-bar-left { display: flex; align-items: center; gap: 8px; }
-    .vpn-close {
-      background: none; border: none; color: var(--muted); cursor: pointer;
-      display: flex; align-items: center; padding: 2px;
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      touch-action: manipulation;
     }
 
-    /* Header */
-    .header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 14px; border-radius: 16px; margin-bottom: 14px;
-      background: var(--surface); border: 1px solid var(--border);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    button:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: linear-gradient(145deg, rgba(255,107,0,0.26), rgba(20,22,30,0.95));
-      border: 1px solid var(--accent-border);
-      display: grid; place-items: center; color: var(--accent-soft);
-      box-shadow: 0 4px 16px rgba(255, 107, 0, 0.16);
-    }
-    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.2px; direction: ltr; text-align: right; }
-    .brand-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
 
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 10px; border-radius: 999px;
-      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-      font-size: 11px; font-weight: 600; color: var(--text);
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
     }
-    .status-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--good); box-shadow: 0 0 8px var(--good);
-    }
-    .status-pill.offline .status-dot { background: var(--bad); box-shadow: 0 0 8px var(--bad); }
 
-    /* Cards & Surfaces */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 12px 14px calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Sticky Top Brand Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
       border-radius: 16px;
-      padding: 14px;
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(16, 185, 129, 0.20));
+      border: 1px solid var(--border-cyan);
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title .accent {
+      color: var(--cyan);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .net-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--border-emerald);
+      color: #6EE7B7;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .net-pill.offline {
+      background: var(--rose-soft);
+      border-color: rgba(251, 113, 133, 0.35);
+      color: #FDA4AF;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseRing 2.2s infinite;
+    }
+
+    .net-pill.offline .pulse-dot {
+      background: var(--rose);
+      animation: none;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Tab Sections */
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: tabFadeIn 0.22s ease-out;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Cards */
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .card-hero {
+      background:
+        linear-gradient(160deg, rgba(34, 211, 238, 0.09) 0%, rgba(17, 24, 39, 0.86) 45%, rgba(16, 185, 129, 0.08) 100%);
+      border: 1px solid var(--border-cyan);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 12px;
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     }
-    .card.highlight { border-color: var(--accent-border); }
 
-    .sec-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 8px; gap: 8px;
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
     }
-    .sec-title {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 13.5px; font-weight: 800;
-    }
-    .step-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px; font-weight: 700; color: var(--accent-soft);
-      background: var(--accent-dim); border: 1px solid rgba(255,107,0,0.28);
-      padding: 2px 7px; border-radius: 6px; direction: ltr;
-    }
-    .sec-sub { font-size: 11.5px; color: var(--muted); line-height: 1.7; }
 
-    /* Segmented Controls */
-    .seg-grid-4 {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      padding: 4px; border-radius: 13px; background: rgba(10,12,16,0.85);
-      border: 1px solid var(--border); margin: 12px 0;
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      color: var(--cyan);
+      flex-shrink: 0;
     }
-    .seg-grid-3 {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      padding: 4px; border-radius: 13px; background: var(--surface);
-      border: 1px solid var(--border); margin-bottom: 10px;
-    }
-    .fmt-grid-3 {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-      margin: 10px 0 12px;
-    }
-    .seg-btn {
-      border: 1px solid transparent; background: transparent; color: var(--muted);
-      padding: 8px 4px; border-radius: 9px; font-size: 11px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
-      transition: all 0.16s ease;
-    }
-    .seg-btn.active {
-      background: var(--accent-dim); border-color: var(--accent-border); color: #fff;
-    }
-    .seg-btn.active svg { color: var(--accent-soft); }
 
-    .fmt-card {
-      border: 1px solid var(--border); background: rgba(255,255,255,0.02);
-      border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer;
-      transition: all 0.16s ease; color: var(--text);
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    .icon-box.emerald {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.24);
+      color: var(--emerald);
     }
-    .fmt-card:disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
-    .fmt-card.active {
-      background: linear-gradient(145deg, rgba(255,107,0,0.20), rgba(255,107,0,0.06));
-      border-color: var(--accent-border);
-    }
-    .fmt-name { font-size: 11px; font-weight: 800; }
-    .fmt-tag { font-size: 9.5px; color: var(--muted); direction: ltr; }
 
-    /* Live WARP Pool Selector */
-    .pool-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin: 12px 0 8px;
+    .icon-box.amber {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.25);
+      color: var(--amber);
     }
-    .pool-label { font-size: 11.5px; font-weight: 700; color: var(--text); }
-    .btn-mini {
-      padding: 5px 10px; border-radius: 8px;
-      background: var(--accent-dim); border: 1px solid var(--accent-border);
-      color: var(--accent-soft); font-size: 11px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-    }
-    .btn-mini:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .ep-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-cyan {
+      background: var(--cyan-soft);
+      border: 1px solid rgba(34, 211, 238, 0.26);
+      color: #67E8F9;
+    }
+
+    .badge-emerald {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6EE7B7;
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #FCD34D;
+    }
+
+    .badge-muted {
+      background: rgba(148, 163, 184, 0.10);
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      color: var(--text-muted);
+    }
+
+    /* Home Greeting + System Pulse */
+    .greeting-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .greeting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .greeting-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .greeting-name span {
+      color: var(--cyan);
+    }
+
+    .greeting-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .pulse-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .pulse-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+      flex-shrink: 0;
+    }
+
+    .mini-dot.cyan {
+      background: var(--cyan);
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+    }
+
+    /* IP Hero Status Box */
+    .ip-status-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
       margin-bottom: 12px;
     }
-    .ep-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 8px 9px; border-radius: 10px;
-      background: rgba(8, 10, 14, 0.88); border: 1px solid var(--border);
-      cursor: pointer; transition: all 0.15s ease; direction: ltr;
-    }
-    .ep-item.active {
-      background: rgba(255, 107, 0, 0.14);
-      border-color: var(--accent-border);
-    }
-    .ep-item-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .flag-ico { font-size: 15px; line-height: 1; flex-shrink: 0; }
-    .ep-addr {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px; font-weight: 600; color: #e2e8f0;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .ep-ping {
-      font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700;
-      flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;
+
+    .ip-meta-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
     }
 
-    .code-box {
-      background: rgba(6, 7, 10, 0.95); border: 1px solid var(--border);
-      border-radius: 11px; padding: 10px 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px; line-height: 1.55; color: #cfd8e8;
-      direction: ltr; text-align: left;
-      max-height: 115px; overflow: auto; word-break: break-all; white-space: pre-wrap;
-      margin-bottom: 12px;
+    .ip-meta-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .ip-meta-val.placeholder {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* 30-day Progress Bar */
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-labels strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 8px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Buttons */
-    .btn-row { display: flex; gap: 8px; }
     .btn {
-      flex: 1; padding: 11px 12px; border-radius: 11px; border: 1px solid transparent;
-      font-size: 12.5px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      transition: transform 0.14s ease, opacity 0.14s ease; text-decoration: none;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .btn-primary {
-      background: linear-gradient(180deg, rgba(255,107,0,0.34), rgba(255,107,0,0.20));
-      border-color: var(--accent-border); color: #fff;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 18px rgba(255,107,0,0.16);
+      background: linear-gradient(135deg, #06B6D4 0%, #10B981 100%);
+      color: #031117;
+      box-shadow: 0 8px 22px -6px rgba(34, 211, 238, 0.45);
     }
+
+    .btn-hero {
+      min-height: 48px;
+      font-size: 14.5px;
+    }
+
+    .btn-cyan-outline {
+      background: var(--cyan-soft);
+      border: 1px solid var(--border-cyan);
+      color: #67E8F9;
+    }
+
+    .btn-emerald-outline {
+      background: var(--emerald-soft);
+      border: 1px solid var(--border-emerald);
+      color: #6EE7B7;
+    }
+
     .btn-ghost {
-      background: rgba(255,255,255,0.04); border-color: var(--border-strong); color: var(--text);
+      background: rgba(148, 163, 184, 0.09);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
     }
 
-    /* DNS Live Section */
-    .game-filters { display: none; gap: 6px; margin-bottom: 10px; }
-    .game-filters.show { display: flex; }
-    .filter-chip {
-      flex: 1; padding: 7px 8px; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .filter-chip.active { background: var(--accent-dim); border-color: var(--accent-border); color: #fff; }
-
-    .scan-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 13px; border-radius: 14px; margin-bottom: 12px;
-      background: var(--surface); border: 1px solid var(--border);
-    }
-    .scan-info { font-size: 11px; color: var(--muted); line-height: 1.6; }
-    .scan-info strong { color: var(--text); }
-
-    .dns-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 15px; padding: 13px; margin-bottom: 10px;
-    }
-    .dns-card.top-rank { border-color: var(--accent-border); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-    .provider-name { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; }
-    .rank-tag {
-      font-size: 10px; padding: 2px 7px; border-radius: 6px;
-      background: var(--accent-dim); color: var(--accent-soft);
-      border: 1px solid rgba(255,107,0,0.3); font-weight: 700;
-    }
-    .ping-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 9px; border-radius: 8px;
-      background: rgba(8,10,14,0.85); border: 1px solid var(--border);
-      font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 700; direction: ltr;
-    }
-    .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-    .dot.good { background: var(--good); box-shadow: 0 0 6px var(--good); }
-    .dot.mid { background: var(--warn); }
-    .dot.bad { background: var(--bad); }
-    .dot.wait { background: var(--muted); }
-
-    .metrics-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
-    .meta-badge {
-      font-family: ui-monospace, monospace; font-size: 10px; color: var(--muted);
-      background: rgba(8,10,14,0.75); border: 1px solid var(--border);
-      padding: 2px 7px; border-radius: 6px; direction: ltr;
-    }
-    .game-tag {
-      font-size: 10px; color: var(--accent-soft);
-      background: rgba(255,107,0,0.10); border: 1px solid rgba(255,107,0,0.22);
-      padding: 2px 7px; border-radius: 6px; font-weight: 700;
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
 
-    .ip-rows { display: flex; flex-direction: column; gap: 7px; }
-    .ip-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 11px; border-radius: 10px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      cursor: pointer; transition: border-color 0.15s ease;
-    }
-    .ip-row:active { border-color: var(--accent-border); }
-    .ip-label { font-size: 10px; color: var(--muted); margin-bottom: 2px; }
-    .ip-val {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px; font-weight: 600; color: #fff; direction: ltr;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 230px;
-    }
-    .copy-chip {
-      font-size: 10.5px; color: var(--accent-soft);
-      background: rgba(255,107,0,0.10); border: 1px solid rgba(255,107,0,0.25);
-      padding: 4px 9px; border-radius: 7px; font-weight: 700; flex-shrink: 0;
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      width: auto;
+      flex-shrink: 0;
     }
 
-    /* IP Tab */
-    .ip-display {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 22px; font-weight: 800; text-align: center;
-      padding: 18px 10px; margin: 12px 0; border-radius: 12px;
-      background: rgba(8,10,14,0.9); border: 1px solid var(--border);
-      color: var(--accent-soft); direction: ltr; letter-spacing: 0.6px;
+    /* Data Value / Copy Rows */
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      min-width: 0;
     }
 
-    /* Guide Cards */
-    .guide-body { font-size: 12px; color: #d6dce8; line-height: 1.9; margin-top: 8px; }
-    .guide-code {
-      display: inline-block; background: rgba(8,10,14,0.9);
-      border: 1px solid var(--border); padding: 1px 7px; border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px; direction: ltr; color: #fff; margin: 2px 0;
+    .copy-box:last-child {
+      margin-bottom: 0;
     }
 
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed; bottom: 10px; left: 12px; right: 12px;
-      max-width: 480px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      padding: 6px; border-radius: 16px;
-      background: rgba(14, 16, 22, 0.94); border: 1px solid var(--border-strong);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      z-index: 90;
-    }
-    .nav-btn {
-      background: transparent; border: 1px solid transparent; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      padding: 7px 4px; border-radius: 11px; cursor: pointer;
-      font-size: 10.5px; font-weight: 700; transition: all 0.16s ease;
-    }
-    .nav-btn.active {
-      background: var(--accent-dim); border-color: rgba(255,107,0,0.32); color: var(--accent-soft);
+    .copy-info {
+      min-width: 0;
+      flex: 1;
     }
 
-    .tab-page { display: none; animation: fade .18s ease; }
-    .tab-page.active { display: block; }
-    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .copy-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
 
-    .toast {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-20px);
-      background: #12151e; border: 1px solid var(--accent-border); color: #fff;
-      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 200;
+    .copy-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  </style>
 
-  <style id="ep-layout-fix">
-    html, body {
-      overflow-x: hidden !important;
-      max-width: 100vw !important;
+    .copy-val.is-pending {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dim);
+      direction: rtl;
+      text-align: right;
     }
-    .container, .card {
-      max-width: 100% !important;
-      overflow-x: hidden !important;
+
+    .copy-btn {
+      padding: 6px 11px;
+      min-height: 32px;
+      border-radius: 9px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: #67E8F9;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
     }
-    #epGrid {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 7px !important;
-      width: 100% !important;
-      margin: 10px 0 12px !important;
+
+    .copy-btn:active {
+      background: rgba(34, 211, 238, 0.24);
     }
-    #epGrid > * {
-      min-width: 0 !important;
-      width: 100% !important;
-      padding: 8px 9px !important;
-      display: flex !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 4px 6px !important;
-      font-size: 11px !important;
-      line-height: 1.35 !important;
-      box-sizing: border-box !important;
-      overflow: hidden !important;
+
+    .copy-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
-    #epGrid > * span, #epGrid > * div {
-      max-width: 100% !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-      white-space: nowrap !important;
+
+    /* Game Pills & Zero Traffic Banner */
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
     }
-    .code-box {
-      max-width: 100% !important;
-      overflow-x: auto !important;
+
+    .game-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .zero-traffic-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      margin-top: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.26);
+      color: #A7F3D0;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Collapsible Free Public DNS */
+    .disclosure-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0;
+      text-align: right;
+    }
+
+    .chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      transition: transform 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .disclosure-btn[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+      color: var(--cyan);
+    }
+
+    .disclosure-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .disclosure-body.open {
+      display: flex;
+      animation: tabFadeIn 0.2s ease-out;
+    }
+
+    .free-dns-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .free-dns-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .free-dns-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .free-dns-ips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .mini-ip-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      min-width: 0;
+    }
+
+    .mini-ip-btn span.mono {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text-secondary);
+    }
+
+    .mini-ip-tag {
+      font-size: 10px;
+      color: var(--cyan);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Plans Tab: Wallet Bar & Plan Cards */
+    .wallet-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.88), rgba(15, 23, 42, 0.82));
+      border: 1px solid var(--border-emerald);
+    }
+
+    .wallet-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .wallet-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .wallet-amount {
+      font-size: 15px;
+      font-weight: 800;
+      color: #6EE7B7;
+    }
+
+    .plan-card {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .plan-card.featured {
+      border-color: var(--border-cyan);
+      background: linear-gradient(170deg, rgba(34, 211, 238, 0.08) 0%, rgba(17, 24, 39, 0.82) 55%);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .plan-features li svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .tier-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .tier-opt {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .tier-opt.active {
+      background: var(--cyan-soft);
+      color: #67E8F9;
+      border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+
+    /* Tools Tab: Ping Monitor & Accordion */
+    .tip-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #FDE68A;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .ping-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ping-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 11px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .ping-service {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ping-val {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .ping-val.good {
+      background: var(--emerald-soft);
+      color: #6EE7B7;
+    }
+
+    .ping-val.mid {
+      background: var(--cyan-soft);
+      color: #67E8F9;
+    }
+
+    .ping-val.warn {
+      background: var(--amber-soft);
+      color: #FCD34D;
+    }
+
+    .ping-val.bad {
+      background: var(--rose-soft);
+      color: #FDA4AF;
+    }
+
+    /* Setup Guides Accordion */
+    .acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .acc-item {
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .acc-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .acc-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--cyan-soft);
+      color: #67E8F9;
+      flex-shrink: 0;
+    }
+
+    .acc-trigger[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+      color: var(--cyan);
+    }
+
+    .acc-panel {
+      display: none;
+      padding: 0 13px 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    .acc-panel.open {
+      display: block;
+      animation: tabFadeIn 0.18s ease-out;
+    }
+
+    .steps-ol {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .steps-ol li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Fixed Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 4px;
+      border-radius: 13px;
+      color: var(--text-dim);
+      font-size: 11px;
+      font-weight: 700;
+      transition: color 0.18s ease, background 0.18s ease;
+      min-width: 0;
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.18s ease;
+    }
+
+    .nav-item.active {
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.10);
+    }
+
+    .nav-item.active svg {
+      transform: translateY(-1px);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 100;
+      max-width: calc(100vw - 32px);
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border-cyan);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast">کپی شد</div>
-
-  <div class="container">
-    <!-- VPN Alert -->
-    <div id="vpnBar" class="vpn-bar">
-      <div class="vpn-bar-left">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <span>برای تست دقیق پینگ و ثبت IP، فیلترشکن را خاموش کنید.</span>
-      </div>
-      <button class="vpn-close" onclick="document.getElementById('vpnBar').style.display='none'" aria-label="بستن">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-
-    <!-- Header -->
-    <header class="header">
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
         </div>
-        <div>
-          <div class="brand-title">DNS club</div>
-          <div class="brand-sub" id="user-greeting">مجموعه ابزار گیمینگ و اتصال پایدار</div>
+        <div class="brand-text">
+          <div class="brand-title">DNS<span class="accent">club</span></div>
+          <div class="brand-sub">هوشمند · ضدتحریم · کم‌پینگ</div>
         </div>
       </div>
-      <div class="status-pill" id="live-badge">
-        <span class="status-dot"></span>
-        <span id="live-status-text">آنلاین</span>
+      <div id="netPill" class="net-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="netText">سیستم پایدار</span>
       </div>
     </header>
 
-    <!-- TAB 1: WARP -->
-    <section id="tab-warp" class="tab-page active">
-      <div class="card highlight">
-        <div class="sec-head">
-          <div class="sec-title">
-            <span class="ico-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-            <span>کانفیگ اختصاصی WARP گیمینگ</span>
+    <main>
+      <!-- TAB 1: خانه (home) -->
+      <section id="tab-home" class="tab-panel active" role="tabpanel" aria-labelledby="nav-home">
+        <!-- Greeting + Live System Pulse -->
+        <div class="card greeting-card">
+          <div class="greeting-row">
+            <div>
+              <h1 class="greeting-name">سلام، <span id="userName">گیمر</span></h1>
+              <p class="greeting-desc">کنترل‌سنتر سرویس‌های گیمینگ و دسترسی بدون تحریم</p>
+            </div>
+            <span class="badge badge-cyan" id="demoModeBadge" style="display:none;">حالت پیش‌نمایش</span>
           </div>
-          <span class="step-num" id="poolCount">POOL</span>
-        </div>
-        <div class="sec-sub">دستگاه و اپلیکیشن را انتخاب کنید، سپس از لیست زیر پینگ زنده بگیرید و IP دلخواه را لمس کنید.</div>
-
-        <!-- Device Selector with Custom SVG Icons -->
-        <div class="seg-grid-4">
-          <button class="seg-btn active" data-dev="ios" onclick="selectDevice('ios')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            <span>iOS</span>
-          </button>
-          <button class="seg-btn" data-dev="android" onclick="selectDevice('android')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="16" height="10" rx="2"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/><line x1="9" y1="3" x2="10" y2="5"/><line x1="15" y1="3" x2="14" y2="5"/></svg>
-            <span>Android</span>
-          </button>
-          <button class="seg-btn" data-dev="windows" onclick="selectDevice('windows')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            <span>Win</span>
-          </button>
-          <button class="seg-btn" data-dev="macos" onclick="selectDevice('macos')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>
-            <span>Mac</span>
-          </button>
-        </div>
-
-        <!-- Format Selector (4 Formats — 12+ Apps) -->
-        <div class="fmt-grid-3">
-          <button class="fmt-card active" data-fmt="streisand" onclick="selectFmt('streisand')">
-            <span class="ico-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-            <div class="fmt-name" id="lbl-streisand">Streisand</div>
-            <div class="fmt-tag">Xray JSON + Noise</div>
-          </button>
-          <button class="fmt-card" data-fmt="hiddify" onclick="selectFmt('hiddify')">
-            <span class="ico-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
-            <div class="fmt-name" id="lbl-hiddify">Hiddify / Karing</div>
-            <div class="fmt-tag">warp:// + ifp</div>
-          </button>
-          <button class="fmt-card" data-fmt="wireguard" onclick="selectFmt('wireguard')">
-            <span class="ico-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-            <div class="fmt-name" id="lbl-wireguard">Shadowrocket</div>
-            <div class="fmt-tag">wireguard:// URI</div>
-          </button>
-          <button class="fmt-card" data-fmt="amnezia" onclick="selectFmt('amnezia')">
-            <span class="ico-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
-            <div class="fmt-name" id="lbl-amnezia">AmneziaWG</div>
-            <div class="fmt-tag">.CONF File</div>
-          </button>
-        </div>
-
-        <!-- Live Pool Selection (8 IPs with Flag + Live Ping) -->
-        <div class="pool-head">
-          <span class="pool-label">انتخاب IP از استخر (پینگ زنده روی نت شما)</span>
-          <button class="btn-mini" id="warpPingBtn" onclick="runWarpLivePing()">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            <span id="warpPingBtnTxt">تست پینگ زنده</span>
-          </button>
-        </div>
-
-        <div id="epGrid" class="ep-grid"></div>
-        <div id="warpNotes" style="font-size:10.5px;color:#8b94a5;margin:-6px 0 10px;line-height:1.75;">* پینگ مینی‌اپ تخمینی (HTTPS) و فقط برای مقایسه است؛ برای پینگ واقعی UDP، تست را داخل اپلیکیشن مورد نظر انجام دهید.<br/>* نمایش «ایران» در برخی سایت‌های چک IP به دلیل GeoIP کلودفلر است؛ اتصال کاملاً رمزنگاری‌شده و برای گیمینگ و عبور از فیلترینگ فعال است. برای سرویس‌های هوش مصنوعی (AI) از تب <b>DNS زنده</b> (۴۰۳ / شکن / بگذر) استفاده کنید.</div>
-
-        <div id="cfgPreview" class="code-box">در حال ساخت کانفیگ...</div>
-
-        <div class="btn-row">
-          <button class="btn btn-primary" id="mainActionBtn" onclick="copyCurrentCfg()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span id="mainActionText">کپی کانفیگ</span>
-          </button>
-          <button class="btn btn-ghost" onclick="refreshPoolSlice()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-            <span>IPهای دیگر</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: DNS LIVE -->
-    <section id="tab-dns" class="tab-page">
-      <div class="seg-grid-3">
-        <button class="seg-btn active" id="sub-mobile" onclick="switchDnsSub('mobile')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          <span>موبایل</span>
-        </button>
-        <button class="seg-btn" id="sub-console" onclick="switchDnsSub('console')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
-          <span>کنسول</span>
-        </button>
-        <button class="seg-btn" id="sub-pc" onclick="switchDnsSub('pc')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          <span>کامپیوتر</span>
-        </button>
-      </div>
-
-      <div class="game-filters show" id="mobile-filters">
-        <button class="filter-chip active" onclick="setMobileGame('ALL', this)">همه</button>
-        <button class="filter-chip" onclick="setMobileGame('MLBB', this)">MLBB</button>
-        <button class="filter-chip" onclick="setMobileGame('PUBG', this)">PUBG</button>
-        <button class="filter-chip" onclick="setMobileGame('COD', this)">Call of Duty</button>
-      </div>
-
-      <div class="scan-bar">
-        <div class="scan-info" id="scan-status">
-          آماده سنجش پینگ، جیتر و پکت‌لاس<br/>
-          <strong>مستقیم روی اینترنت فعلی شما</strong>
-        </div>
-        <button class="btn btn-primary" style="flex:0 0 auto; padding:9px 13px;" id="scan-btn" onclick="runLiveScan()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          <span>تست زنده</span>
-        </button>
-      </div>
-
-      <div id="dns-cards-list"></div>
-    </section>
-
-    <!-- TAB 3: MY IP -->
-    <section id="tab-ip" class="tab-page">
-      <div class="card highlight">
-        <div class="sec-head">
-          <div class="sec-title">
-            <span class="ico-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-            <span>ثبت IP فعلی در پروفایل</span>
-          </div>
-          <span class="step-num">IPv4</span>
-        </div>
-        <div class="sec-sub">آی‌پی اینترنت فعلی شما تشخیص داده می‌شود و با یک لمس در پروفایل ربات ذخیره می‌گردد.</div>
-
-        <div id="myIpVal" class="ip-display">در حال تشخیص...</div>
-
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="saveMyIp()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>ثبت IP در ربات</span>
-          </button>
-          <button class="btn btn-ghost" onclick="detectIp()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-            <span>بررسی مجدد</span>
-          </button>
-        </div>
-        <div class="sec-sub" style="margin-top:10px; font-size:11px;">
-          نکته: برای ارسال مستقیم IP به ربات، مینی‌اپ را از دکمه پایین صفحه چت باز کنید.
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: GUIDES -->
-    <section id="tab-guides" class="tab-page">
-      <div class="card highlight">
-        <div class="sec-head">
-          <div class="sec-title">
-            <span class="ico-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-            <span>اتصال WARP گیمینگ (اپلیکیشن‌ها)</span>
-          </div>
-          <span class="step-num">01</span>
-        </div>
-        <div class="guide-body">
-          <b>Streisand / v2rayN (آیفون، مک و ویندوز):</b><br/>
-          کد JSON را کپی کنید ← <span class="guide-code">+ → Import from Clipboard</span> (برای تست پینگ، گزینه <b>Latency</b> را بزنید).<br/><br/>
-          <b>Hiddify / Oblivion (اندروید و دسکتاپ):</b><br/>
-          لینک <span class="guide-code">warp://</span> را کپی و از بخش <span class="guide-code">+ → Add from Clipboard</span> وارد کنید.<br/><br/>
-          <b>AmneziaWG:</b><br/>
-          فایل <span class="guide-code">.conf</span> را دریافت کرده و در برنامه ایمپورت کنید.
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="sec-head">
-          <div class="sec-title">
-            <span class="ico-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
-            <span>تنظیم DNS روی موبایل (MLBB / PUBG / COD)</span>
-          </div>
-          <span class="step-num">02</span>
-        </div>
-        <div class="guide-body">
-          <b>اندروید (بهترین روش — Private DNS):</b><br/>
-          وارد <span class="guide-code">Settings → Network → Private DNS</span> شوید، گزینه <b>Private DNS provider hostname</b> را بزنید و آدرس Private DNS (مثل <span class="guide-code">dns.radar.game</span>) را کپی و ذخیره کنید.<br/><br/>
-          <b>آیفون (iOS — روی Wi-Fi):</b><br/>
-          وارد <span class="guide-code">Settings → Wi-Fi</span> شوید، روی علامت <b>i</b> کنار مودم بزنید ← <span class="guide-code">Configure DNS → Manual</span> ← آی‌پی اول و دوم را وارد کنید.
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="sec-head">
-          <div class="sec-title">
-            <span class="ico-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg></span>
-            <span>تنظیم DNS روی کنسول (PS5 / Xbox)</span>
-          </div>
-          <span class="step-num">03</span>
-        </div>
-        <div class="guide-body">
-          <b>PS5:</b><br/>
-          <span class="guide-code">Settings → Network → Settings → Set Up Internet Connection</span><br/>
-          روی اینترنت خود دکمه <b>Options</b> بزنید ← <span class="guide-code">Advanced Settings</span> ← بخش DNS روی <b>Manual</b> و Primary / Secondary را وارد کنید.<br/><br/>
-          <b>Xbox:</b><br/>
-          <span class="guide-code">Settings → General → Network settings → Advanced settings → DNS settings → Manual</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="sec-head">
-          <div class="sec-title">
-            <span class="ico-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-            <span>تنظیم روی کامپیوتر (PC + YogaDNS)</span>
-          </div>
-          <span class="step-num">04</span>
-        </div>
-        <div class="guide-body">
-          <b>روش ساده ویندوز:</b><br/>
-          آی‌پی اول و دوم را در تنظیمات IPv4 کارت شبکه وارد کنید.<br/><br/>
-          <b>روش حرفه‌ای (پورت 853 بدون تحریم):</b><br/>
-          برنامه رایگان <b>YogaDNS</b> را نصب کنید، از بخش <span class="guide-code">Configuration → DNS Servers → Add</span> پروتکل را روی <b>DNS over TLS (853)</b> بگذارید و آی‌پی سرویس را وارد کنید.
-          <div style="margin-top: 12px;">
-            <a class="btn btn-primary" style="width:100%;" href="https://yogadns.com/download/" target="_blank">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>دانلود مستقیم YogaDNS (ویندوز)</span>
-            </a>
+          <div class="pulse-strip" aria-label="وضعیت زنده سرویس‌ها">
+            <div class="pulse-chip">
+              <span class="mini-dot" aria-hidden="true"></span>
+              <span>Smart DNS</span>
+            </div>
+            <div class="pulse-chip">
+              <span class="mini-dot cyan" aria-hidden="true"></span>
+              <span>Gaming UDP</span>
+            </div>
+            <div class="pulse-chip">
+              <span class="mini-dot" aria-hidden="true"></span>
+              <span>VPN</span>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+
+        <!-- 1-Click IP Registration Hero Card -->
+        <div class="card card-hero">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">ثبت / آپدیت IP من</h2>
+                <p class="card-subtitle">اتصال فوری Smart DNS به آی‌پی فعلی مودم یا گوشی</p>
+              </div>
+            </div>
+            <span class="badge badge-emerald">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              قفل ۱ IP
+            </span>
+          </div>
+
+          <div class="ip-status-panel">
+            <div>
+              <div class="ip-meta-label">وضعیت IP ثبت‌شده</div>
+              <div id="registeredIpVal" class="ip-meta-val placeholder">هنوز IP ثبت نشده است</div>
+            </div>
+            <span id="ipStatusBadge" class="badge badge-muted">در انتظار ثبت</span>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-labels">
+              <span>اعتبار ۳۰ روزه اشتراک</span>
+              <strong id="daysLeftText" class="num">۰ از ۳۰ روز</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="expiryProgress">
+              <div id="expiryFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <button type="button" id="btnRegisterIp" class="btn btn-primary btn-hero">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 16h5v5"/>
+            </svg>
+            <span>ثبت / آپدیت IP من</span>
+          </button>
+        </div>
+
+        <!-- Auto-Trial Card -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="icon-box emerald" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">تست رایگان ۲۴ ساعته</h2>
+                <p class="card-subtitle">بررسی کیفیت پینگ و رفع تحریم پیش از خرید اشتراک</p>
+              </div>
+            </div>
+            <span class="badge badge-cyan">فعال‌سازی آنی</span>
+          </div>
+          <button type="button" id="btnRequestTrial" class="btn btn-emerald-outline">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>دریافت تست رایگان ۲۴ ساعته</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: سرویس‌ها (access) -->
+      <section id="tab-access" class="tab-panel" role="tabpanel" aria-labelledby="nav-access">
+        <!-- Smart DNS اختصاصی -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="4"/>
+                  <path d="M6 12h4"/>
+                  <path d="M8 10v4"/>
+                  <circle cx="15.5" cy="10.5" r="0.8" fill="currentColor"/>
+                  <circle cx="17.5" cy="13.5" r="0.8" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">Smart DNS اختصاصی (PS5 / Xbox / PC)</h2>
+                <p class="card-subtitle">بدون افت سرعت و بدون نیاز به اپلیکیشن روی کنسول</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="copy-box">
+            <div class="copy-info">
+              <div class="copy-label">Primary DNS (آی‌پی اول)</div>
+              <div id="dnsPrimaryVal" class="copy-val is-pending">پس از فعال‌سازی نمایش داده می‌شود</div>
+            </div>
+            <button type="button" id="copyDns1Btn" class="copy-btn" disabled>کپی</button>
+          </div>
+
+          <div class="copy-box">
+            <div class="copy-info">
+              <div class="copy-label">Secondary DNS (آی‌پی دوم)</div>
+              <div id="dnsSecondaryVal" class="copy-val is-pending">پس از فعال‌سازی نمایش داده می‌شود</div>
+            </div>
+            <button type="button" id="copyDns2Btn" class="copy-btn" disabled>کپی</button>
+          </div>
+
+          <div class="pills-wrap" aria-label="بازی‌های پشتیبانی‌شده">
+            <span class="game-pill">EA FC</span>
+            <span class="game-pill">Warzone</span>
+            <span class="game-pill">PUBG</span>
+            <span class="game-pill">MLBB</span>
+            <span class="game-pill">Valorant</span>
+            <span class="game-pill">Steam</span>
+            <span class="game-pill">PSN</span>
+            <span class="game-pill">Xbox</span>
+          </div>
+
+          <div class="zero-traffic-banner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>دانلود بازی مستقیم (صفر مصرف ترافیک)</span>
+          </div>
+        </div>
+
+        <!-- تونل VIP گیمینگ UDP -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="icon-box emerald" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4"/>
+                  <path d="m16.2 7.8 2.9-2.9"/>
+                  <path d="M18 12h4"/>
+                  <path d="m16.2 16.2 2.9 2.9"/>
+                  <path d="M12 18v4"/>
+                  <path d="m4.9 19.1 2.9-2.9"/>
+                  <path d="M2 12h4"/>
+                  <path d="m4.9 4.9 2.9 2.9"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">تونل VIP گیمینگ UDP (میکروتیک و PC)</h2>
+                <p class="card-subtitle">مسیر اختصاصی کاهش پینگ و پکت‌لاس برای بازی‌های آنلاین</p>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btnWgPc" class="btn btn-cyan-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+              <span>فایل WireGuard PC</span>
+            </button>
+            <button type="button" id="btnWgMikrotik" class="btn btn-emerald-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"/>
+                <line x1="12" y1="19" x2="20" y2="19"/>
+              </svg>
+              <span>اسکریپت ۵ خطی میکروتیک</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- اشتراک VPN -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="8" rx="2"/>
+                  <rect x="2" y="14" width="20" height="8" rx="2"/>
+                  <line x1="6" y1="6" x2="6.01" y2="6"/>
+                  <line x1="6" y1="18" x2="6.01" y2="18"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">اشتراک VPN (اقتصادی / VIP تونل‌شده)</h2>
+                <p class="card-subtitle">لینک سابسکریپشن هوشمند برای موبایل و دسکتاپ</p>
+              </div>
+            </div>
+            <span id="vpnPlanBadge" class="badge badge-muted">غیرفعال</span>
+          </div>
+          <div class="copy-box">
+            <div class="copy-info">
+              <div class="copy-label">لینک اشتراک (Subscription URL)</div>
+              <div id="subLinkVal" class="copy-val is-pending">پس از فعال‌سازی نمایش داده می‌شود</div>
+            </div>
+            <button type="button" id="copySubBtn" class="copy-btn" disabled>کپی لینک</button>
+          </div>
+        </div>
+
+        <!-- DNS رایگان عمومی (جذب مشتری) -->
+        <div class="card">
+          <button type="button" id="freeDnsToggle" class="disclosure-btn" aria-expanded="false" aria-controls="freeDnsBody">
+            <div class="card-title-wrap">
+              <div class="icon-box amber" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
+              <div style="text-align:right;">
+                <h2 class="card-title">DNS رایگان عمومی</h2>
+                <p class="card-subtitle">سرویس‌های ضدتحریم عمومی برای تست و استفاده آزاد</p>
+              </div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <div id="freeDnsBody" class="disclosure-body">
+            <div id="freeDnsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: فروشگاه (plans) -->
+      <section id="tab-plans" class="tab-panel" role="tabpanel" aria-labelledby="nav-plans">
+        <!-- Compact Wallet Bar -->
+        <div class="wallet-bar">
+          <div class="wallet-info">
+            <div class="icon-box emerald" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="wallet-label">موجودی کیف پول</div>
+              <div id="walletBalanceVal" class="wallet-amount num">۰ تومان</div>
+            </div>
+          </div>
+          <button type="button" id="btnTopupWallet" class="btn btn-emerald-outline btn-sm">+ شارژ اعتبار</button>
+        </div>
+
+        <!-- Plan 1: Smart DNS اشتراکی -->
+        <article class="card plan-card featured">
+          <div class="card-head" style="margin-bottom:0;">
+            <div class="card-title-wrap">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">Smart DNS اشتراکی (۳۰ روزه)</h2>
+                <p class="card-subtitle">مخصوص PS5، Xbox، موبایل و PC</p>
+              </div>
+            </div>
+            <span class="badge badge-cyan">پرفروش</span>
+          </div>
+          <ul class="plan-features">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>قفل روی ۱ آی‌پی همزمان با تغییر آنی از مینی‌اپ</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>دانلود بازی با سرعت کامل خط (صفر مصرف ترافیک)</span>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-primary" data-buy-plan="smart_dns_30d">خرید اشتراک Smart DNS</button>
+        </article>
+
+        <!-- Plan 2: VIP تونل گیمینگ UDP -->
+        <article class="card plan-card">
+          <div class="card-head" style="margin-bottom:0;">
+            <div class="card-title-wrap">
+              <div class="icon-box emerald" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">VIP تونل گیمینگ UDP (میکروتیک / PC)</h2>
+                <p class="card-subtitle">کاهش محسوس پینگ، جیتر و پکت‌لاس</p>
+              </div>
+            </div>
+            <span class="badge badge-emerald">پینگ رقابتی</span>
+          </div>
+          <ul class="plan-features">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>فایل آماده WireGuard برای Windows + اسکریپت MikroTik v7</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>مناسب EA FC، Warzone، Valorant و بازی‌های کنسول</span>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-emerald-outline" data-buy-plan="vip_gaming_udp">خرید تونل VIP گیمینگ</button>
+        </article>
+
+        <!-- Plan 3: VPN (اقتصادی / VIP تونل‌شده) -->
+        <article class="card plan-card">
+          <div class="card-head" style="margin-bottom:0;">
+            <div class="card-title-wrap">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M12 8v4"/>
+                  <path d="M12 16h.01"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">اشتراک VPN (اقتصادی / VIP تونل‌شده)</h2>
+                <p class="card-subtitle">دسترسی پایدار برای تمام اپراتورها و هوش مصنوعی</p>
+              </div>
+            </div>
+          </div>
+          <div class="tier-switch" role="group" aria-label="انتخاب نوع اشتراک VPN">
+            <button type="button" class="tier-opt active" data-vpn-tier="vpn_eco">اقتصادی مستقیم</button>
+            <button type="button" class="tier-opt" data-vpn-tier="vpn_vip">VIP تونل‌شده</button>
+          </div>
+          <ul class="plan-features">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span id="vpnTierDesc">مسیر مستقیم اقتصادی با سرعت بالا و پشتیبانی وب/موبایل</span>
+            </li>
+          </ul>
+          <button type="button" id="btnBuyVpn" class="btn btn-cyan-outline">خرید اشتراک VPN اقتصادی</button>
+        </article>
+
+        <!-- Referral Card -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="icon-box amber" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">دعوت از دوستان</h2>
+                <p class="card-subtitle">با دعوت هر دوست، اعتبار هدیه دریافت کنید</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="copy-box" style="margin-bottom:10px;">
+            <div class="copy-info">
+              <div class="copy-label">لینک اختصاصی دعوت شما</div>
+              <div id="refLinkVal" class="copy-val ltr mono">https://dns.pavex30.cfd/#ref=GUEST</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btnCopyRef" class="btn btn-ghost">کپی لینک دعوت</button>
+            <button type="button" id="btnShareRef" class="btn btn-primary">ارسال در تلگرام</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ابزار و آموزش (tools) -->
+      <section id="tab-tools" class="tab-panel" role="tabpanel" aria-labelledby="nav-tools">
+        <!-- Interactive Live Game Ping Panel -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">تست پینگ و دسترسی سرورهای بازی</h2>
+                <p id="pingUpdatedAt" class="card-subtitle">سنجش زنده مستقیم از مرورگر شما</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-banner" style="margin-bottom:12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>برای نتیجه واقعی روی اینترنت ایران، حتماً VPN را خاموش کنید.</span>
+          </div>
+
+          <button type="button" id="btnRunPing" class="btn btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span id="btnRunPingText">شروع تست پینگ زنده</span>
+          </button>
+
+          <div id="pingGrid" class="ping-grid"></div>
+        </div>
+
+        <!-- 30-Second Setup Guides (Accordion) -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="icon-box emerald" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">آموزش راه‌اندازی ۳۰ ثانیه‌ای</h2>
+                <p class="card-subtitle">راهنمای گام‌به‌گام کنسول، ویندوز و روتر میکروتیک</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-list" id="guidesAccordion">
+            <!-- PS5 -->
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="guide-ps5">
+                <div class="acc-trigger-left">
+                  <span class="acc-tag">PS5</span>
+                  <span>تنظیم Smart DNS روی پلی‌استیشن ۵</span>
+                </div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div id="guide-ps5" class="acc-panel">
+                <ol class="steps-ol">
+                  <li><span class="step-num">۱</span><span>در تب خانه دکمه «ثبت / آپدیت IP من» را بزنید تا آی‌پی اینترنت شما مجاز شود.</span></li>
+                  <li><span class="step-num">۲</span><span>در PS5 وارد مسیر <span class="ltr mono">Settings → Network → Set Up Internet Connection</span> شوید.</span></li>
+                  <li><span class="step-num">۳</span><span>روی شبکه خود دکمه <span class="ltr mono">Options</span> را زده و <span class="ltr mono">Advanced Settings</span> را باز کنید.</span></li>
+                  <li><span class="step-num">۴</span><span>گزینه <span class="ltr mono">DNS Settings</span> را روی <span class="ltr mono">Manual</span> بگذارید و Primary/Secondary را از تب سرویس‌ها وارد کنید.</span></li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Xbox -->
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="guide-xbox">
+                <div class="acc-trigger-left">
+                  <span class="acc-tag">Xbox</span>
+                  <span>تنظیم Smart DNS روی ایکس‌باکس</span>
+                </div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div id="guide-xbox" class="acc-panel">
+                <ol class="steps-ol">
+                  <li><span class="step-num">۱</span><span>ابتدا از تب خانه آی‌پی فعلی خود را ثبت کنید.</span></li>
+                  <li><span class="step-num">۲</span><span>در کنسول وارد <span class="ltr mono">Settings → General → Network settings</span> شوید.</span></li>
+                  <li><span class="step-num">۳</span><span>گزینه <span class="ltr mono">Advanced settings → DNS settings → Manual</span> را انتخاب کنید.</span></li>
+                  <li><span class="step-num">۴</span><span>آدرس‌های Primary و Secondary DNS را وارد کرده و کنسول را یک‌بار Test NAT دهید.</span></li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Windows PC (WireGuard) -->
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="guide-win">
+                <div class="acc-trigger-left">
+                  <span class="acc-tag">PC</span>
+                  <span>اتصال تونل گیمینگ در Windows (WireGuard)</span>
+                </div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div id="guide-win" class="acc-panel">
+                <ol class="steps-ol">
+                  <li><span class="step-num">۱</span><span>نرم‌افزار رسمی WireGuard را روی ویندوز نصب کنید.</span></li>
+                  <li><span class="step-num">۲</span><span>در تب «سرویس‌ها» دکمه «فایل WireGuard PC» را بزنید تا فایل در چت ربات ارسال شود.</span></li>
+                  <li><span class="step-num">۳</span><span>فایل <span class="ltr mono">.conf</span> را ذخیره کرده و داخل برنامه WireGuard گزینه <span class="ltr mono">Import tunnel</span> را بزنید.</span></li>
+                  <li><span class="step-num">۴</span><span>روی <span class="ltr mono">Activate</span> کلیک کنید و با کمترین پینگ وارد بازی شوید.</span></li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- MikroTik RouterOS v7 -->
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="guide-mikrotik">
+                <div class="acc-trigger-left">
+                  <span class="acc-tag">RouterOS v7</span>
+                  <span>راه‌اندازی تونل گیمینگ روی میکروتیک</span>
+                </div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div id="guide-mikrotik" class="acc-panel">
+                <ol class="steps-ol">
+                  <li><span class="step-num">۱</span><span>از پشتیبانی RouterOS نسخه ۷ یا بالاتر روی روتر میکروتیک خود مطمئن شوید.</span></li>
+                  <li><span class="step-num">۲</span><span>در تب «سرویس‌ها» گزینه «اسکریپت ۵ خطی میکروتیک» را بزنید تا اسکریپت اختصاصی در چت ارسال شود.</span></li>
+                  <li><span class="step-num">۳</span><span>وارد WinBox شده و پنجره <span class="ltr mono">New Terminal</span> را باز کنید و اسکریپت را Paste کنید.</span></li>
+                  <li><span class="step-num">۴</span><span>کنسول یا PC را به وای‌فای/LAN میکروتیک وصل کنید تا ترافیک بازی بدون افت پینگ عبور کند.</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <!-- Bottom Navigation (Custom SVG Icons) -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="warp" onclick="openTab('warp')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <span>WARP</span>
+  <!-- 4-Tab Bottom Navigation -->
+  <nav class="bottom-nav" role="tablist" aria-label="ناوبری اصلی مینی‌اپ">
+    <button type="button" id="nav-home" class="nav-item active" role="tab" aria-selected="true" aria-controls="tab-home" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>خانه</span>
     </button>
-    <button class="nav-btn" data-tab="dns" onclick="openTab('dns')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      <span>DNS زنده</span>
+
+    <button type="button" id="nav-access" class="nav-item" role="tab" aria-selected="false" aria-controls="tab-access" data-tab="access">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="3" width="20" height="8" rx="2"/>
+        <rect x="2" y="13" width="20" height="8" rx="2"/>
+        <line x1="6" y1="7" x2="6.01" y2="7"/>
+        <line x1="6" y1="17" x2="6.01" y2="17"/>
+      </svg>
+      <span>سرویس‌ها</span>
     </button>
-    <button class="nav-btn" data-tab="ip" onclick="openTab('ip')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      <span>ثبت IP</span>
+
+    <button type="button" id="nav-plans" class="nav-item" role="tab" aria-selected="false" aria-controls="tab-plans" data-tab="plans">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+        <path d="M3 6h18"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span>فروشگاه</span>
     </button>
-    <button class="nav-btn" data-tab="guides" onclick="openTab('guides')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>آموزش</span>
+
+    <button type="button" id="nav-tools" class="nav-item" role="tab" aria-selected="false" aria-controls="tab-tools" data-tab="tools">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg>
+      <span>ابزار و آموزش</span>
     </button>
   </nav>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      try { tg.setHeaderColor('#07080b'); tg.setBackgroundColor('#07080b'); } catch (e) {}
-      const u = tg.initDataUnsafe?.user;
-      if (u?.first_name) {
-        document.getElementById('user-greeting').textContent = `سلام ${u.first_name} • تست زنده روی اینترنت شما`;
+    (function () {
+      "use strict";
+
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#070B14");
+          if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#070B14");
+        } catch (_) {}
       }
-    }
 
-    function updateOnlineStatus() {
-      const badge = document.getElementById('live-badge');
-      const txt = document.getElementById('live-status-text');
-      const on = navigator.onLine;
-      badge.classList.toggle('offline', !on);
-      txt.textContent = on ? 'آنلاین' : 'آفلاین';
-    }
-    window.addEventListener('online', updateOnlineStatus);
-    window.addEventListener('offline', updateOnlineStatus);
-    updateOnlineStatus();
+      /* Safe public anti-sanction DNS presets (zero private server IPs) */
+      const PUBLIC_DNS_PRESETS = [
+        { name: "الکترو (Electro)", p1: "78.157.42.100", p2: "78.157.42.101" },
+        { name: "رادار گیم (Radar)", p1: "10.202.10.10", p2: "10.202.10.11" },
+        { name: "۴۰۳ آنلاین (403)", p1: "10.202.10.202", p2: "10.202.10.102" },
+        { name: "شکن (Shecan)", p1: "178.22.122.100", p2: "185.51.200.2" },
+        { name: "بگذر (Begzar)", p1: "185.55.226.26", p2: "185.55.225.25" }
+      ];
 
-    /* Country Flag Mapper (Flag Only) */
-    const COLO_FLAG = {
-      FRA: "🇩🇪", MUC: "🇩🇪", DUS: "🇩🇪", HAM: "🇩🇪", TXL: "🇩🇪", DE: "🇩🇪",
-      AMS: "🇳🇱", NL: "🇳🇱",
-      DXB: "🇦🇪", AUH: "🇦🇪", AE: "🇦🇪",
-      LHR: "🇬🇧", MAN: "🇬🇧", GB: "🇬🇧",
-      CDG: "🇫🇷", MRS: "🇫🇷", FR: "🇫🇷",
-      ARN: "🇸🇪", GOT: "🇸🇪", SE: "🇸🇪",
-      IST: "🇹🇷", ADB: "🇹🇷", TR: "🇹🇷",
-      SOF: "🇧🇬", BG: "🇧🇬",
-      VIE: "🇦🇹", AT: "🇦🇹",
-      ZRH: "🇨🇭", CH: "🇨🇭",
-      WAW: "🇵🇱", PL: "🇵🇱",
-      HEL: "🇫🇮", FI: "🇫🇮",
-      SIN: "🇸🇬", SG: "🇸🇬",
-      IAD: "🇺🇸", EWR: "🇺🇸", LAX: "🇺🇸", US: "🇺🇸"
-    };
-    function getFlag(item) {
-      if (item.flag) return item.flag;
-      const code = String(item.colo || item.cc || "").toUpperCase();
-      return COLO_FLAG[code] || "🇩🇪";
-    }
+      const PING_TARGETS = [
+        { id: "ea", name: "EA Servers", url: "https://www.ea.com/favicon.ico", ms: null, state: "idle" },
+        { id: "steam", name: "Steam", url: "https://store.steampowered.com/favicon.ico", ms: null, state: "idle" },
+        { id: "psn", name: "PSN", url: "https://www.playstation.com/favicon.ico", ms: null, state: "idle" },
+        { id: "xbox", name: "Xbox Live", url: "https://www.xbox.com/favicon.ico", ms: null, state: "idle" },
+        { id: "valorant", name: "Valorant", url: "https://playvalorant.com/favicon.ico", ms: null, state: "idle" },
+        { id: "cf", name: "Cloudflare", url: "https://1.1.1.1/cdn-cgi/trace", ms: null, state: "idle" }
+      ];
 
-    /* WARP State */
-    let userCred = {
-      k: "YOUR_PRIVATE_KEY_FROM_BOT",
-      p: "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
-      "4": "172.16.0.2",
-      "6": "2606:4700:110:8a36:df92:102a:9602:fa18",
-      r: [0, 0, 0]
-    };
-    let fullPool = [
-      { ep: "188.114.98.50:1002", ms: 35, cc: "DE" },
-      { ep: "188.114.99.224:878", ms: 38, cc: "NL" },
-      { ep: "162.159.192.1:2408", ms: 42, cc: "AE" },
-      { ep: "188.114.96.3:894", ms: 45, cc: "DE" },
-      { ep: "188.114.97.170:854", ms: 48, cc: "SE" },
-      { ep: "162.159.195.44:987", ms: 51, cc: "TR" },
-      { ep: "188.114.98.12:1018", ms: 54, cc: "FR" },
-      { ep: "162.159.193.10:2408", ms: 57, cc: "GB" }
-    ];
-    let visiblePool = [];
-    let poolOffset = 0;
-    let selectedEpIdx = 0;
-    let currentFmt = "streisand";
-    let detectedIp = "";
+      let toastTimer = null;
+      let selectedVpnTier = "vpn_eco";
+      let isPinging = false;
 
-    /* DNS Providers */
-    const PROVIDERS = [
-      { id: "electro", name: "الکترو (Electro)", p1: "78.157.42.100", p2: "78.157.42.101", dot: "78.157.42.100", privateDns: "dns.electrotm.org", doh: "https://dns.electrotm.org/dns-query", probe: "https://electrotm.org/favicon.ico", games: ["MLBB", "PUBG", "COD"], ping: null, jitter: null, loss: null },
-      { id: "radar", name: "رادار گیم (Radar)", p1: "10.202.10.10", p2: "10.202.10.11", dot: "10.202.10.10", privateDns: "dns.radar.game", doh: "https://dns.radar.game/dns-query", probe: "https://radar.game/favicon.ico", games: ["MLBB", "PUBG", "COD"], ping: null, jitter: null, loss: null },
-      { id: "403", name: "۴۰۳ آنلاین (403)", p1: "10.202.10.202", p2: "10.202.10.102", dot: "10.202.10.202", privateDns: "dns.403.online", doh: "https://dns.403.online/dns-query", probe: "https://403.online/favicon.ico", games: ["MLBB", "PUBG", "COD"], ping: null, jitter: null, loss: null },
-      { id: "shecan", name: "شکن (Shecan)", p1: "178.22.122.100", p2: "185.51.200.2", dot: "178.22.122.100", privateDns: "free.shecan.ir", doh: "https://free.shecan.ir/dns-query", probe: "https://shecan.ir/favicon.ico", games: ["PUBG", "COD"], ping: null, jitter: null, loss: null },
-      { id: "begzar", name: "بگذر (Begzar)", p1: "185.55.226.26", p2: "185.55.225.25", dot: "185.55.226.26", privateDns: "dns.begzar.ir", doh: "https://dns.begzar.ir/dns-query", probe: "https://begzar.ir/favicon.ico", games: ["MLBB", "COD"], ping: null, jitter: null, loss: null },
-      { id: "cloudflare", name: "کلودفلر (Cloudflare)", p1: "1.1.1.1", p2: "1.0.0.1", dot: "1.1.1.1", privateDns: "1dot1dot1dot1.cloudflare-dns.com", doh: "https://cloudflare-dns.com/dns-query", probe: "https://1.1.1.1/cdn-cgi/trace", games: ["MLBB", "PUBG"], ping: null, jitter: null, loss: null },
-      { id: "google", name: "گوگل (Google)", p1: "8.8.8.8", p2: "8.8.4.4", dot: "8.8.8.8", privateDns: "dns.google", doh: "https://dns.google/dns-query", probe: "https://dns.google/resolve?name=example.com", games: ["MLBB"], ping: null, jitter: null, loss: null }
-    ];
-    let dnsSubTab = 'mobile';
-    let selectedMobileGame = 'ALL';
-    let isScanning = false;
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-      setTimeout(() => t.classList.remove("show"), 1800);
-    }
-
-    function openTab(name) {
-      document.querySelectorAll(".tab-page").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
-      document.getElementById("tab-" + name).classList.add("active");
-      document.querySelector(`.nav-btn[data-tab="${name}"]`).classList.add("active");
-      if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
-      if (name === "ip" && !detectedIp) detectIp();
-    }
-
-    function parseHashCred() {
-      const m = (location.hash || "").match(/w=([A-Za-z0-9\-_]+)/);
-      if (!m) return;
-      try {
-        let b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
-        while (b64.length % 4) b64 += "=";
-        const obj = JSON.parse(atob(b64));
-        if (obj && obj.k && obj.r) userCred = obj;
-      } catch (e) {}
-    }
-
-    function buildVisibleSlice() {
-      visiblePool = [];
-      if (!fullPool.length) return;
-      const topCount = Math.min(4, fullPool.length);
-      for (let i = 0; i < topCount; i++) {
-        const src = fullPool[(poolOffset + i) % fullPool.length];
-        visiblePool.push({ ...src, liveMs: null });
+      function toPersianDigits(val) {
+        const map = "۰۱۲۳۴۵۶۷۸۹";
+        return String(val).replace(/\d/g, function (d) { return map[Number(d)]; });
       }
-      const used = new Set(visiblePool.map(x => x.ep));
-      const diverse = fullPool.filter(x => !used.has(x.ep) && !x.ep.startsWith("188.114.98.") && !x.ep.startsWith("188.114.99."));
-      const fallback = fullPool.filter(x => !used.has(x.ep));
-      const extraSrc = diverse.length >= 4 ? diverse : [...diverse, ...fallback.filter(x => !diverse.includes(x))];
-      for (let j = 0; j < 4 && j < extraSrc.length; j++) {
-        const item = extraSrc[(poolOffset + j) % extraSrc.length];
-        visiblePool.push({ ...item, liveMs: null });
+
+      function formatToman(amount) {
+        const n = Number(amount);
+        if (!Number.isFinite(n) || n <= 0) return "۰ تومان";
+        return toPersianDigits(Math.round(n).toLocaleString("en-US")) + " تومان";
       }
-      selectedEpIdx = 0;
-      renderEpGrid();
-      renderWarp();
-    }
 
-    function refreshPoolSlice() {
-      poolOffset = (poolOffset + 4) % Math.max(1, fullPool.length);
-      buildVisibleSlice();
-      showToast("۸ IP جدید از استخر واقعی بارگذاری شد");
-    }
-
-    async function loadPool() {
-      try {
-        const res = await fetch("./warp_pool.json?t=" + Date.now());
-        if (res.ok) {
-          const data = await res.json();
-          const arr = Array.isArray(data) ? data : (data.warp_pool || []);
-          if (arr.length) fullPool = arr.slice(0, 80);
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        if (tg && tg.HapticFeedback) {
+          try { tg.HapticFeedback.impactOccurred("light"); } catch (_) {}
         }
-      } catch (e) {}
-      document.getElementById("poolCount").textContent = `${fullPool.length} EP`;
-      buildVisibleSlice();
-    }
-
-    function renderEpGrid() {
-      const grid = document.getElementById("epGrid");
-      grid.innerHTML = visiblePool.map((item, idx) => {
-        const ms = item.liveMs;
-        let dotCls = "wait", msTxt = (item.ms ? `${item.ms}ms` : "---");
-        if (ms !== null) {
-          if (ms >= 9999) { dotCls = "bad"; msTxt = "Off"; }
-          else if (ms <= 140) { dotCls = "good"; msTxt = `${ms}ms`; }
-          else if (ms <= 260) { dotCls = "mid"; msTxt = `${ms}ms`; }
-          else { dotCls = "bad"; msTxt = `${ms}ms`; }
-        }
-        return `
-          <div class="ep-item ${idx === selectedEpIdx ? 'active' : ''}" onclick="pickEndpoint(${idx})">
-            <div class="ep-item-left">
-              <span class="flag-ico">${getFlag(item)}</span>
-              <span class="ep-addr">${item.ep}</span>
-            </div>
-            <span class="ep-ping"><span class="dot ${dotCls}"></span>${msTxt}</span>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function pickEndpoint(idx) {
-      selectedEpIdx = idx;
-      if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
-      renderEpGrid();
-      renderWarp();
-    }
-
-    async function probeWarpIp(ep) {
-      const ip = ep.split(":")[0];
-      const c = new AbortController();
-      const t = setTimeout(() => c.abort(), 1600);
-      const s = performance.now();
-      try {
-        await fetch(`https://${ip}/cdn-cgi/trace?_=${Date.now()}`, { mode: "no-cors", cache: "no-store", signal: c.signal });
-        clearTimeout(t);
-        return Math.round(performance.now() - s);
-      } catch (e) {
-        clearTimeout(t);
-        const elapsed = Math.round(performance.now() - s);
-        // If TLS/TCP handshake failed fast (< 1500ms), host is reachable and elapsed reflects RTT
-        return elapsed < 1450 ? elapsed : 9999;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2100);
       }
-    }
 
-    async function runWarpLivePing() {
-      const btn = document.getElementById("warpPingBtn");
-      const txt = document.getElementById("warpPingBtnTxt");
-      btn.disabled = true;
-      txt.textContent = "در حال تست...";
-      await Promise.all(visiblePool.map(async (item) => {
-        item.liveMs = await probeWarpIp(item.ep);
-        renderEpGrid();
-      }));
-      visiblePool.sort((a, b) => (a.liveMs ?? 9999) - (b.liveMs ?? 9999));
-      selectedEpIdx = 0;
-      renderEpGrid();
-      renderWarp();
-      btn.disabled = false;
-      txt.textContent = "تست پینگ زنده";
-      showToast("سریع‌ترین IP روی اینترنت شما انتخاب شد");
-    }
+      function copyText(text, label) {
+        if (!text) return;
+        const okMsg = (label || "متن") + " کپی شد";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast(okMsg); },
+            function () { fallbackCopy(text, okMsg); }
+          );
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
 
-    const OS_APPS = {
-      ios:     { streisand: "Streisand", hiddify: "Hiddify / Karing", wireguard: "Shadowrocket", amnezia: "AmneziaWG" },
-      android: { streisand: "v2rayNG",   hiddify: "Hiddify / MahsaNG", wireguard: "NekoBox / Oblivion", amnezia: "AmneziaWG" },
-      windows: { streisand: "v2rayN / Happ",     hiddify: "Hiddify / Karing", wireguard: "NekoRay / WG", amnezia: "AmneziaWG" },
-      macos:   { streisand: "FoXray",    hiddify: "Hiddify / Karing", wireguard: "Shadowrocket / WG", amnezia: "AmneziaWG" }
-    };
+      function fallbackCopy(text, okMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(okMsg);
+        } catch (_) {
+          showToast("امکان کپی خودکار وجود ندارد");
+        }
+        document.body.removeChild(ta);
+      }
 
-    function selectDevice(dev) {
-      document.querySelectorAll('[data-dev]').forEach(b => b.classList.toggle('active', b.dataset.dev === dev));
-      const map = OS_APPS[dev] || OS_APPS.ios;
-      Object.keys(map).forEach(k => {
-        const el = document.getElementById("lbl-" + k);
-        if (el) el.textContent = map[k];
+      function tgSend(payload) {
+        if (tg && tg.HapticFeedback) {
+          try { tg.HapticFeedback.impactOccurred("medium"); } catch (_) {}
+        }
+        if (tg && typeof tg.sendData === "function") {
+          try {
+            tg.sendData(JSON.stringify(payload));
+            showToast("درخواست به ربات ارسال شد");
+            return true;
+          } catch (_) {}
+        }
+        showToast("پیش‌نمایش: اکشن " + (payload.action || "") + " ثبت شد");
+        return false;
+      }
+
+      function decodeBase64UrlJson(b64u) {
+        if (!b64u) return null;
+        try {
+          let b64 = b64u.replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) b64 += "=";
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const jsonStr = new TextDecoder("utf-8").decode(bytes);
+          const parsed = JSON.parse(jsonStr);
+          return parsed && typeof parsed === "object" ? parsed : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function parseHashState() {
+        const hash = location.hash || "";
+        const match = hash.match(/(?:^#|&)d=([A-Za-z0-9\-_]+)/);
+        const raw = match ? decodeBase64UrlJson(match[1]) : null;
+        const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+
+        const state = {
+          isDemo: !raw,
+          firstName: (raw && (raw.first_name || raw.name)) || (tgUser && tgUser.first_name) || "گیمر",
+          ip: (raw && (raw.ip || raw.registered_ip)) || "",
+          ipActive: Boolean(raw && (raw.ip || raw.registered_ip || raw.ip_active)),
+          daysLeft: raw && raw.days_left !== undefined ? Math.max(0, Math.min(30, Number(raw.days_left) || 0)) : 0,
+          totalDays: raw && raw.total_days ? Math.max(1, Number(raw.total_days) || 30) : 30,
+          dns1: (raw && (raw.dns1 || raw.primary_dns || raw.smart_dns_1)) || "",
+          dns2: (raw && (raw.dns2 || raw.secondary_dns || raw.smart_dns_2)) || "",
+          vpnPlan: (raw && (raw.vpn_plan || raw.sub_plan)) || "",
+          subUrl: (raw && (raw.sub_url || raw.sub)) || "",
+          balance: raw && raw.balance !== undefined ? Number(raw.balance) || 0 : (raw && raw.wallet !== undefined ? Number(raw.wallet) || 0 : 0),
+          refCode: (raw && (raw.ref_code || raw.referral_code || raw.ref)) || "CLUB-GUEST",
+          refUrl: (raw && raw.ref_url) || "",
+          botUsername: (raw && raw.bot_username) || ""
+        };
+
+        if (!state.refUrl) {
+          if (state.botUsername) {
+            state.refUrl = "https://t.me/" + encodeURIComponent(state.botUsername) + "?start=" + encodeURIComponent(state.refCode);
+          } else {
+            state.refUrl = "https://dns.pavex30.cfd/#ref=" + encodeURIComponent(state.refCode);
+          }
+        }
+        return state;
+      }
+
+      function applyState(state) {
+        const userEl = document.getElementById("userName");
+        if (userEl) userEl.textContent = state.firstName;
+
+        const demoBadge = document.getElementById("demoModeBadge");
+        if (demoBadge) demoBadge.style.display = state.isDemo ? "inline-flex" : "none";
+
+        /* Home: IP + 30-day progress */
+        const ipValEl = document.getElementById("registeredIpVal");
+        const ipBadgeEl = document.getElementById("ipStatusBadge");
+        if (ipValEl && ipBadgeEl) {
+          if (state.ip) {
+            ipValEl.textContent = state.ip;
+            ipValEl.className = "ip-meta-val ltr mono";
+            ipBadgeEl.textContent = "متصل و مجاز";
+            ipBadgeEl.className = "badge badge-emerald";
+          } else {
+            ipValEl.textContent = "هنوز IP ثبت نشده است";
+            ipValEl.className = "ip-meta-val placeholder";
+            ipBadgeEl.textContent = "در انتظار ثبت";
+            ipBadgeEl.className = "badge badge-muted";
+          }
+        }
+
+        const pct = Math.max(0, Math.min(100, Math.round((state.daysLeft / state.totalDays) * 100)));
+        const daysEl = document.getElementById("daysLeftText");
+        const fillEl = document.getElementById("expiryFill");
+        const barEl = document.getElementById("expiryProgress");
+        if (daysEl) daysEl.textContent = toPersianDigits(state.daysLeft) + " از " + toPersianDigits(state.totalDays) + " روز";
+        if (fillEl) fillEl.style.width = pct + "%";
+        if (barEl) barEl.setAttribute("aria-valuenow", String(state.daysLeft));
+
+        /* Access: Smart DNS */
+        const dns1El = document.getElementById("dnsPrimaryVal");
+        const dns2El = document.getElementById("dnsSecondaryVal");
+        const copyDns1Btn = document.getElementById("copyDns1Btn");
+        const copyDns2Btn = document.getElementById("copyDns2Btn");
+
+        if (dns1El && copyDns1Btn) {
+          if (state.dns1) {
+            dns1El.textContent = state.dns1;
+            dns1El.className = "copy-val ltr mono";
+            copyDns1Btn.disabled = false;
+            copyDns1Btn.onclick = function () { copyText(state.dns1, "Primary DNS"); };
+          } else {
+            dns1El.textContent = "پس از فعال‌سازی نمایش داده می‌شود";
+            dns1El.className = "copy-val is-pending";
+            copyDns1Btn.disabled = true;
+          }
+        }
+
+        if (dns2El && copyDns2Btn) {
+          if (state.dns2) {
+            dns2El.textContent = state.dns2;
+            dns2El.className = "copy-val ltr mono";
+            copyDns2Btn.disabled = false;
+            copyDns2Btn.onclick = function () { copyText(state.dns2, "Secondary DNS"); };
+          } else {
+            dns2El.textContent = "پس از فعال‌سازی نمایش داده می‌شود";
+            dns2El.className = "copy-val is-pending";
+            copyDns2Btn.disabled = true;
+          }
+        }
+
+        /* Access: VPN Subscription */
+        const vpnBadge = document.getElementById("vpnPlanBadge");
+        const subEl = document.getElementById("subLinkVal");
+        const copySubBtn = document.getElementById("copySubBtn");
+        if (vpnBadge) {
+          if (state.vpnPlan) {
+            vpnBadge.textContent = state.vpnPlan;
+            vpnBadge.className = "badge badge-cyan";
+          } else {
+            vpnBadge.textContent = "غیرفعال";
+            vpnBadge.className = "badge badge-muted";
+          }
+        }
+        if (subEl && copySubBtn) {
+          if (state.subUrl) {
+            subEl.textContent = state.subUrl;
+            subEl.className = "copy-val ltr mono";
+            copySubBtn.disabled = false;
+            copySubBtn.onclick = function () { copyText(state.subUrl, "لینک اشتراک"); };
+          } else {
+            subEl.textContent = "پس از فعال‌سازی نمایش داده می‌شود";
+            subEl.className = "copy-val is-pending";
+            copySubBtn.disabled = true;
+          }
+        }
+
+        /* Plans: Wallet & Referral */
+        const walletEl = document.getElementById("walletBalanceVal");
+        if (walletEl) walletEl.textContent = formatToman(state.balance);
+
+        const refEl = document.getElementById("refLinkVal");
+        if (refEl) refEl.textContent = state.refUrl;
+
+        const copyRefBtn = document.getElementById("btnCopyRef");
+        if (copyRefBtn) {
+          copyRefBtn.onclick = function () { copyText(state.refUrl, "لینک دعوت"); };
+        }
+
+        const shareRefBtn = document.getElementById("btnShareRef");
+        if (shareRefBtn) {
+          shareRefBtn.onclick = function () {
+            const shareText = "پینگ پایین و دسترسی بدون تحریم با DNSclub ⚡";
+            const tgUrl = "tg://msg_url?url=" + encodeURIComponent(state.refUrl) + "&text=" + encodeURIComponent(shareText);
+            if (tg && typeof tg.openTelegramLink === "function") {
+              try {
+                tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(state.refUrl) + "&text=" + encodeURIComponent(shareText));
+                return;
+              } catch (_) {}
+            }
+            window.location.href = tgUrl;
+          };
+        }
+      }
+
+      function renderPublicDnsList() {
+        const container = document.getElementById("freeDnsList");
+        if (!container) return;
+        container.innerHTML = "";
+        PUBLIC_DNS_PRESETS.forEach(function (item) {
+          const card = document.createElement("div");
+          card.className = "free-dns-item";
+
+          const head = document.createElement("div");
+          head.className = "free-dns-head";
+          const title = document.createElement("span");
+          title.className = "free-dns-name";
+          title.textContent = item.name;
+          const tag = document.createElement("span");
+          tag.className = "badge badge-muted";
+          tag.textContent = "رایگان عمومی";
+          head.appendChild(title);
+          head.appendChild(tag);
+
+          const ips = document.createElement("div");
+          ips.className = "free-dns-ips";
+
+          [
+            { label: "اول", ip: item.p1 },
+            { label: "دوم", ip: item.p2 }
+          ].forEach(function (entry) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mini-ip-btn";
+            const ipSpan = document.createElement("span");
+            ipSpan.className = "mono ltr";
+            ipSpan.textContent = entry.ip;
+            const lblSpan = document.createElement("span");
+            lblSpan.className = "mini-ip-tag";
+            lblSpan.textContent = "کپی " + entry.label;
+            btn.appendChild(ipSpan);
+            btn.appendChild(lblSpan);
+            btn.addEventListener("click", function () {
+              copyText(entry.ip, item.name + " (" + entry.label + ")");
+            });
+            ips.appendChild(btn);
+          });
+
+          card.appendChild(head);
+          card.appendChild(ips);
+          container.appendChild(card);
+        });
+      }
+
+      function renderPingGrid() {
+        const grid = document.getElementById("pingGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        PING_TARGETS.forEach(function (t) {
+          const tile = document.createElement("div");
+          tile.className = "ping-tile";
+
+          const name = document.createElement("span");
+          name.className = "ping-service";
+          name.textContent = t.name;
+
+          const badge = document.createElement("span");
+          badge.className = "ping-val ltr mono";
+
+          if (t.state === "idle") {
+            badge.textContent = "آماده";
+          } else if (t.state === "probing") {
+            badge.textContent = "...";
+            badge.classList.add("mid");
+          } else if (t.state === "ok" && t.ms !== null) {
+            badge.textContent = t.ms + " ms";
+            if (t.ms <= 140) badge.classList.add("good");
+            else if (t.ms <= 260) badge.classList.add("mid");
+            else badge.classList.add("warn");
+          } else if (t.state === "timeout") {
+            badge.textContent = "Timeout";
+            badge.classList.add("bad");
+          } else {
+            badge.textContent = "مسدود";
+            badge.classList.add("bad");
+          }
+
+          tile.appendChild(name);
+          tile.appendChild(badge);
+          grid.appendChild(tile);
+        });
+      }
+
+      async function probeTarget(target) {
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, 2000);
+        const start = performance.now();
+        try {
+          const sep = target.url.indexOf("?") === -1 ? "?" : "&";
+          await fetch(target.url + sep + "_t=" + Date.now() + Math.random().toString(36).slice(2, 6), {
+            mode: "no-cors",
+            cache: "no-store",
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          target.ms = Math.max(1, Math.round(performance.now() - start));
+          target.state = "ok";
+        } catch (err) {
+          clearTimeout(timer);
+          target.ms = null;
+          target.state = err && err.name === "AbortError" ? "timeout" : "blocked";
+        }
+      }
+
+      async function runLivePing() {
+        if (isPinging) return;
+        isPinging = true;
+        const btn = document.getElementById("btnRunPing");
+        const btnTxt = document.getElementById("btnRunPingText");
+        const sub = document.getElementById("pingUpdatedAt");
+        if (btn) btn.disabled = true;
+        if (btnTxt) btnTxt.textContent = "در حال تست ۶ سرویس...";
+
+        PING_TARGETS.forEach(function (t) {
+          t.state = "probing";
+          t.ms = null;
+        });
+        renderPingGrid();
+
+        await Promise.all(PING_TARGETS.map(async function (t) {
+          await probeTarget(t);
+          renderPingGrid();
+        }));
+
+        isPinging = false;
+        if (btn) btn.disabled = false;
+        if (btnTxt) btnTxt.textContent = "تست مجدد پینگ زنده";
+        if (sub) {
+          const now = new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" });
+          sub.textContent = "آخرین تست: " + now;
+        }
+        if (tg && tg.HapticFeedback) {
+          try { tg.HapticFeedback.notificationOccurred("success"); } catch (_) {}
+        }
+      }
+
+      function setupNavigation() {
+        const navButtons = document.querySelectorAll(".nav-item[data-tab]");
+        const panels = document.querySelectorAll(".tab-panel");
+
+        navButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const target = btn.getAttribute("data-tab");
+            navButtons.forEach(function (b) {
+              const active = b === btn;
+              b.classList.toggle("active", active);
+              b.setAttribute("aria-selected", active ? "true" : "false");
+            });
+            panels.forEach(function (p) {
+              p.classList.toggle("active", p.id === "tab-" + target);
+            });
+            if (tg && tg.HapticFeedback) {
+              try { tg.HapticFeedback.selectionChanged(); } catch (_) {}
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+      }
+
+      function setupActions() {
+        const bindClick = function (id, fn) {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("click", fn);
+        };
+
+        bindClick("btnRegisterIp", function () { tgSend({ action: "register_ip" }); });
+        bindClick("btnRequestTrial", function () { tgSend({ action: "request_trial" }); });
+        bindClick("btnWgPc", function () { tgSend({ action: "get_wg_pc" }); });
+        bindClick("btnWgMikrotik", function () { tgSend({ action: "get_wg_mikrotik" }); });
+        bindClick("btnTopupWallet", function () { tgSend({ action: "topup_wallet" }); });
+        bindClick("btnRunPing", runLivePing);
+
+        document.querySelectorAll("[data-buy-plan]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const plan = btn.getAttribute("data-buy-plan");
+            tgSend({ action: "buy_plan", plan: plan });
+          });
+        });
+
+        /* VPN Tier Switcher */
+        const tierButtons = document.querySelectorAll("[data-vpn-tier]");
+        const tierDesc = document.getElementById("vpnTierDesc");
+        const buyVpnBtn = document.getElementById("btnBuyVpn");
+
+        tierButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectedVpnTier = btn.getAttribute("data-vpn-tier") || "vpn_eco";
+            tierButtons.forEach(function (b) { b.classList.toggle("active", b === btn); });
+            if (selectedVpnTier === "vpn_vip") {
+              if (tierDesc) tierDesc.textContent = "مسیر VIP تونل‌شده با پایداری حداکثری برای همراه اول، ایرانسل و سرویس‌های AI";
+              if (buyVpnBtn) buyVpnBtn.textContent = "خرید اشتراک VPN VIP تونل‌شده";
+            } else {
+              if (tierDesc) tierDesc.textContent = "مسیر مستقیم اقتصادی با سرعت بالا و پشتیبانی وب/موبایل";
+              if (buyVpnBtn) buyVpnBtn.textContent = "خرید اشتراک VPN اقتصادی";
+            }
+          });
+        });
+
+        if (buyVpnBtn) {
+          buyVpnBtn.addEventListener("click", function () {
+            tgSend({ action: "buy_plan", plan: selectedVpnTier });
+          });
+        }
+
+        /* Collapsible Public DNS */
+        const freeToggle = document.getElementById("freeDnsToggle");
+        const freeBody = document.getElementById("freeDnsBody");
+        if (freeToggle && freeBody) {
+          freeToggle.addEventListener("click", function () {
+            const expanded = freeToggle.getAttribute("aria-expanded") === "true";
+            freeToggle.setAttribute("aria-expanded", expanded ? "false" : "true");
+            freeBody.classList.toggle("open", !expanded);
+          });
+        }
+
+        /* Accordion for Setup Guides */
+        const triggers = document.querySelectorAll("#guidesAccordion .acc-trigger");
+        triggers.forEach(function (trig) {
+          trig.addEventListener("click", function () {
+            const panelId = trig.getAttribute("aria-controls");
+            const panel = panelId ? document.getElementById(panelId) : null;
+            const willOpen = trig.getAttribute("aria-expanded") !== "true";
+
+            triggers.forEach(function (other) {
+              other.setAttribute("aria-expanded", "false");
+              const oid = other.getAttribute("aria-controls");
+              const opanel = oid ? document.getElementById(oid) : null;
+              if (opanel) opanel.classList.remove("open");
+            });
+
+            if (willOpen && panel) {
+              trig.setAttribute("aria-expanded", "true");
+              panel.classList.add("open");
+            }
+          });
+        });
+      }
+
+      function updateOnlineIndicator() {
+        const pill = document.getElementById("netPill");
+        const txt = document.getElementById("netText");
+        if (!pill || !txt) return;
+        const on = navigator.onLine !== false;
+        pill.classList.toggle("offline", !on);
+        txt.textContent = on ? "سیستم پایدار" : "آفلاین";
+      }
+
+      window.addEventListener("online", updateOnlineIndicator);
+      window.addEventListener("offline", updateOnlineIndicator);
+      window.addEventListener("hashchange", function () {
+        applyState(parseHashState());
       });
-      if (dev === 'android') selectFmt('hiddify');
-      else selectFmt('streisand');
-    }
 
-    function selectFmt(fmt) {
-      currentFmt = fmt;
-      document.querySelectorAll('.fmt-card').forEach(c => c.classList.toggle('active', c.dataset.fmt === fmt));
-      renderWarp();
-    }
-
-    function getCfgString() {
-      const item = visiblePool[selectedEpIdx] || fullPool[0];
-      const ep = item.ep;
-
-      if (currentFmt === "hiddify") {
-        return `warp://${ep}?ifp=5-10&ifps=20-40&ifpd=10-20#DNSClub-WARP`;
-      }
-      if (currentFmt === "wireguard") {
-        const privQ = encodeURIComponent(userCred.k);
-        const pubQ = encodeURIComponent(userCred.p);
-        const addr = encodeURIComponent(`${userCred["4"]}/32,${userCred["6"]}/128`);
-        const res = (userCred.r || [0,0,0]).join(",");
-        return `wireguard://${privQ}@${ep}/?address=${addr}&publickey=${pubQ}&reserved=${res}&mtu=1280&jc=4&jmin=20&jmax=50&s1=0&s2=0&h1=1&h2=2&h3=3&h4=4#DNSClub-WARP`;
-      }
-      if (currentFmt === "streisand") {
-        return JSON.stringify({
-          remarks: "DNSClub-WARP-Noise",
-          log: { loglevel: "warning" },
-          dns: { servers: ["1.1.1.1", "8.8.8.8"] },
-          inbounds: [{ tag: "socks", port: 10808, listen: "127.0.0.1", protocol: "socks", settings: { auth: "noauth", udp: true } }],
-          outbounds: [
-            { tag: "proxy", protocol: "wireguard", settings: { secretKey: userCred.k, address: [`${userCred["4"]}/32`, `${userCred["6"]}/128`], peers: [{ publicKey: userCred.p, endpoint: ep }], reserved: userCred.r, mtu: 1280, kernelMode: false }, streamSettings: { sockopt: { dialerProxy: "noise-out" } } },
-            { tag: "noise-out", protocol: "freedom", settings: { noises: Array(4).fill({ type: "rand", packet: "20-50", delay: "10-20" }) } },
-            { tag: "direct", protocol: "freedom" }
-          ]
-        }, null, 2);
-      }
-      return `[Interface]\nPrivateKey = ${userCred.k}\nAddress = ${userCred["4"]}/32, ${userCred["6"]}/128\nDNS = 1.1.1.1, 1.0.0.1\nMTU = 1280\nJc = 4\nJmin = 20\nJmax = 50\nS1 = 0\nS2 = 0\nH1 = 1\nH2 = 2\nH3 = 3\nH4 = 4\n\n[Peer]\nPublicKey = ${userCred.p}\nAllowedIPs = 0.0.0.0/0, ::/0\nEndpoint = ${ep}\nPersistentKeepalive = 25`;
-    }
-
-    function renderWarp() {
-      document.getElementById("cfgPreview").textContent = getCfgString();
-      document.getElementById("mainActionText").textContent = currentFmt === "amnezia" ? "ارسال فایل .conf به چت" : "کپی کانفیگ";
-    }
-
-    function copyText(text, label = "متن") {
-      const done = () => showToast(`${label} کپی شد`);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-      } else {
-        fallbackCopy(text, done);
-      }
-    }
-
-    function fallbackCopy(text, cb) {
-      const ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.focus(); ta.select();
-      try { document.execCommand("copy"); cb(); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    function copyCurrentCfg() {
-      const item = visiblePool[selectedEpIdx] || fullPool[0];
-      if (currentFmt === "amnezia" && tg && tg.sendData) {
-        try { tg.sendData(JSON.stringify({ action: "send_conf", ep: item.ep })); return; } catch (e) {}
-      }
-      copyText(getCfgString(), "کانفیگ WARP");
-    }
-
-    /* DNS Live Functions */
-    function switchDnsSub(tab) {
-      dnsSubTab = tab;
-      ['mobile', 'console', 'pc'].forEach(t => document.getElementById(`sub-${t}`).classList.toggle('active', t === tab));
-      document.getElementById('mobile-filters').classList.toggle('show', tab === 'mobile');
-      renderDnsCards();
-    }
-
-    function setMobileGame(game, el) {
-      selectedMobileGame = game;
-      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      renderDnsCards();
-    }
-
-    function pingClass(ms) {
-      if (ms === null) return { cls: 'wait', text: 'تست نشده' };
-      if (ms >= 9999) return { cls: 'bad', text: 'Timeout' };
-      if (ms <= 130) return { cls: 'good', text: `${ms} ms` };
-      if (ms <= 240) return { cls: 'mid', text: `${ms} ms` };
-      return { cls: 'bad', text: `${ms} ms` };
-    }
-
-    function renderDnsCards() {
-      const list = document.getElementById('dns-cards-list');
-      let filtered = [...PROVIDERS];
-      if (dnsSubTab === 'mobile' && selectedMobileGame !== 'ALL') {
-        filtered = filtered.filter(p => p.games.includes(selectedMobileGame));
-      }
-      filtered.sort((a, b) => ((a.ping ?? 5000) + (a.jitter ?? 0) + ((a.loss ?? 0) * 10)) - ((b.ping ?? 5000) + (b.jitter ?? 0) + ((b.loss ?? 0) * 10)));
-
-      list.innerHTML = filtered.map((p, idx) => {
-        const st = pingClass(p.ping);
-        const isBest = idx === 0 && p.ping !== null && p.ping < 9999;
-        let metaHtml = '';
-        if (p.ping !== null && p.ping < 9999) {
-          metaHtml += `<span class="meta-badge">Jitter ±${p.jitter}ms</span><span class="meta-badge">Loss ${p.loss}%</span>`;
-        }
-        if (["403", "shecan", "begzar"].includes(p.id)) {
-          metaHtml += `<span class="game-tag" style="background:rgba(34,197,94,0.14);border-color:rgba(34,197,94,0.35);color:#4ade80;">AI</span>`;
-        }
-        if (dnsSubTab === 'mobile') metaHtml += p.games.map(g => `<span class="game-tag">${g}</span>`).join('');
-
-        let rows = '';
-        if (dnsSubTab === 'mobile' && p.privateDns) {
-          rows += `<div class="ip-row" onclick="copyText('${p.privateDns}', 'Private DNS')"><div><div class="ip-label">Private DNS (اندروید — پیشنهادی)</div><div class="ip-val">${p.privateDns}</div></div><span class="copy-chip">کپی</span></div>`;
-        }
-        rows += `
-          <div class="ip-row" onclick="copyText('${p.p1}', 'آی‌پی اول')"><div><div class="ip-label">آی‌پی اول (Primary)</div><div class="ip-val">${p.p1}</div></div><span class="copy-chip">کپی</span></div>
-          <div class="ip-row" onclick="copyText('${p.p2}', 'آی‌پی دوم')"><div><div class="ip-label">آی‌پی دوم (Secondary)</div><div class="ip-val">${p.p2}</div></div><span class="copy-chip">کپی</span></div>
-        `;
-        if (dnsSubTab === 'pc') {
-          rows += `
-            <div class="ip-row" onclick="copyText('${p.dot}', 'پورت 853')"><div><div class="ip-label">پورت 853 (YogaDNS)</div><div class="ip-val">${p.dot}</div></div><span class="copy-chip">کپی</span></div>
-            <div class="ip-row" onclick="copyText('${p.doh}', 'لینک DoH')"><div><div class="ip-label">لینک رمزنگاری‌شده (DoH)</div><div class="ip-val">${p.doh}</div></div><span class="copy-chip">کپی</span></div>
-          `;
-        }
-        return `
-          <div class="dns-card ${isBest ? 'top-rank' : ''}">
-            <div class="card-top">
-              <div class="provider-name"><span>${p.name}</span>${isBest ? '<span class="rank-tag">پیشنهاد اول</span>' : ''}</div>
-              <div class="ping-pill"><span class="dot ${st.cls}"></span><span>${st.text}</span></div>
-            </div>
-            ${metaHtml ? `<div class="metrics-row">${metaHtml}</div>` : ''}
-            <div class="ip-rows">${rows}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function singleProbe(url, timeoutMs = 1800) {
-      const c = new AbortController();
-      const t = setTimeout(() => c.abort(), timeoutMs);
-      const s = performance.now();
-      try {
-        await fetch(url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now() + Math.random(), { mode: 'no-cors', cache: 'no-store', signal: c.signal });
-        clearTimeout(t); return Math.round(performance.now() - s);
-      } catch { clearTimeout(t); return null; }
-    }
-
-    async function measureProvider(p) {
-      const samples = [];
-      for (let i = 0; i < 3; i++) {
-        const lat = await singleProbe(p.probe);
-        if (lat !== null) samples.push(lat);
-      }
-      if (!samples.length) { p.ping = 9999; p.jitter = 0; p.loss = 100; return; }
-      p.ping = Math.round(samples.reduce((a, b) => a + b, 0) / samples.length);
-      p.jitter = samples.length > 1 ? Math.round(Math.max(...samples) - Math.min(...samples)) : 0;
-      p.loss = Math.round(((3 - samples.length) / 3) * 100);
-    }
-
-    async function runLiveScan() {
-      if (isScanning) return;
-      isScanning = true;
-      const btn = document.getElementById('scan-btn');
-      const st = document.getElementById('scan-status');
-      btn.disabled = true;
-      st.innerHTML = 'در حال سنجش پینگ، جیتر و پکت‌لاس...<br/><strong>لطفاً صبر کنید</strong>';
-      await Promise.all(PROVIDERS.map(async p => { await measureProvider(p); renderDnsCards(); }));
-      isScanning = false;
-      btn.disabled = false;
-      const now = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
-      st.innerHTML = `تست کامل شد — مرتب‌شده بر اساس پایداری<br/><strong>آخرین بروزرسانی: ${now}</strong>`;
-      if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-      renderDnsCards();
-    }
-
-    /* IP Tab */
-    async function detectIp() {
-      const el = document.getElementById("myIpVal");
-      el.textContent = "در حال تشخیص...";
-      try {
-        const r = await fetch("https://www.cloudflare.com/cdn-cgi/trace");
-        const m = (await r.text()).match(/ip=([^\n]+)/);
-        if (m) { detectedIp = m[1].trim(); el.textContent = detectedIp; return; }
-      } catch (e) {}
-      try {
-        const j = await (await fetch("https://api.ipify.org?format=json")).json();
-        detectedIp = j.ip; el.textContent = detectedIp; return;
-      } catch (e) {}
-      el.textContent = "خطا در تشخیص IP";
-    }
-
-    function saveMyIp() {
-      if (!detectedIp) { showToast("ابتدا IP تشخیص داده شود"); return; }
-      if (tg && tg.sendData) tg.sendData(JSON.stringify({ action: "save_ip", ip: detectedIp }));
-      else copyText(detectedIp, "آی‌پی شما");
-    }
-
-    /* Init */
-    parseHashCred();
-    const plat = tg ? tg.platform : "ios";
-    if (plat === "android") selectDevice("android");
-    else if (plat === "tdesktop" || plat === "windows") selectDevice("windows");
-    else if (plat === "macos") selectDevice("macos");
-    else selectDevice("ios");
-
-    renderDnsCards();
-    loadPool();
+      setupNavigation();
+      setupActions();
+      renderPublicDnsList();
+      renderPingGrid();
+      updateOnlineIndicator();
+      applyState(parseHashState());
+    })();
   </script>
 </body>
 </html>
