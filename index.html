@@ -2044,6 +2044,7 @@
           try { data = await resp.json(); } catch (_) {}
           if (resp.ok && (!data || data.ok !== false)) {
             showToast("✅ به ربات ارسال شد — چت ربات را ببینید");
+            setTimeout(function () { hydrateLiveProfile(true); }, 1200);
             return true;
           }
           if (resp.status === 401) {
@@ -2074,31 +2075,42 @@
         }
       }
 
-      function parseHashState() {
-        const hash = location.hash || "";
-        const match = hash.match(/(?:^#|&)d=([A-Za-z0-9\-_]+)/);
-        const raw = match ? decodeBase64UrlJson(match[1]) : null;
+      function buildState(raw, isDemoFlag, baseState) {
         const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+        const prev = baseState || {};
+        const pick = function (val, fallback) {
+          return val !== undefined && val !== null && val !== "" ? val : fallback;
+        };
+
+        const daysRaw = raw && raw.days_left !== undefined ? Number(raw.days_left) : (prev.daysLeft !== undefined ? prev.daysLeft : 0);
+        const daysLeft = Number.isFinite(daysRaw) ? Math.max(0, daysRaw) : 0;
+        const totalRaw = raw && raw.total_days ? Number(raw.total_days) : (prev.totalDays || 30);
+        const totalDays = Math.max(daysLeft > 30 ? daysLeft : 30, Number.isFinite(totalRaw) ? totalRaw : 30);
 
         const state = {
-          isDemo: !raw,
-          firstName: (raw && (raw.first_name || raw.name)) || (tgUser && tgUser.first_name) || "گیمر",
-          phoneVerified: Boolean(raw && raw.phone_verified),
-          phoneMasked: (raw && raw.phone_masked) || "",
-          services: raw && Array.isArray(raw.services) ? raw.services : [],
-          orders: raw && Array.isArray(raw.orders) ? raw.orders : [],
-          ip: (raw && (raw.ip || raw.registered_ip)) || "",
-          ipActive: Boolean(raw && (raw.ip || raw.registered_ip || raw.ip_active)),
-          daysLeft: raw && raw.days_left !== undefined ? Math.max(0, Math.min(30, Number(raw.days_left) || 0)) : 0,
-          totalDays: raw && raw.total_days ? Math.max(1, Number(raw.total_days) || 30) : 30,
-          dns1: (raw && (raw.dns1 || raw.primary_dns || raw.smart_dns_1)) || "",
-          dns2: (raw && (raw.dns2 || raw.secondary_dns || raw.smart_dns_2)) || "",
-          vpnPlan: (raw && (raw.vpn_plan || raw.sub_plan)) || "",
-          subUrl: (raw && (raw.sub_url || raw.sub)) || "",
-          balance: raw && raw.balance !== undefined ? Number(raw.balance) || 0 : (raw && raw.wallet !== undefined ? Number(raw.wallet) || 0 : 0),
-          refCode: (raw && (raw.ref_code || raw.referral_code || raw.ref)) || "CLUB-GUEST",
-          refUrl: (raw && raw.ref_url) || "",
-          botUsername: (raw && raw.bot_username) || ""
+          isDemo: Boolean(isDemoFlag),
+          firstName: pick(raw && (raw.first_name || raw.name), pick(prev.firstName, (tgUser && tgUser.first_name) || "گیمر")),
+          phoneVerified: raw && raw.phone_verified !== undefined ? Boolean(raw.phone_verified) : Boolean(prev.phoneVerified),
+          phoneMasked: raw && raw.phone_masked !== undefined ? String(raw.phone_masked || "") : (prev.phoneMasked || ""),
+          services: raw && Array.isArray(raw.services) ? raw.services : (Array.isArray(prev.services) ? prev.services : []),
+          orders: raw && Array.isArray(raw.orders) ? raw.orders : (Array.isArray(prev.orders) ? prev.orders : []),
+          ip: raw && (raw.ip !== undefined || raw.registered_ip !== undefined) ? String(raw.ip || raw.registered_ip || "") : (prev.ip || ""),
+          ipActive: Boolean((raw && (raw.ip || raw.registered_ip || raw.ip_active)) || prev.ipActive),
+          daysLeft: daysLeft,
+          totalDays: totalDays,
+          dns1: raw && (raw.dns_primary !== undefined || raw.dns1 !== undefined || raw.primary_dns !== undefined || raw.smart_dns_1 !== undefined)
+            ? String(raw.dns_primary || raw.dns1 || raw.primary_dns || raw.smart_dns_1 || "")
+            : (prev.dns1 || ""),
+          dns2: raw && (raw.dns_secondary !== undefined || raw.dns2 !== undefined || raw.secondary_dns !== undefined || raw.smart_dns_2 !== undefined)
+            ? String(raw.dns_secondary || raw.dns2 || raw.secondary_dns || raw.smart_dns_2 || "")
+            : (prev.dns2 || ""),
+          ipsyncUrl: raw && raw.ipsync_url !== undefined ? String(raw.ipsync_url || "") : (prev.ipsyncUrl || ""),
+          vpnPlan: raw && (raw.vpn_plan !== undefined || raw.sub_plan !== undefined) ? String(raw.vpn_plan || raw.sub_plan || "") : (prev.vpnPlan || ""),
+          subUrl: raw && (raw.sub_url !== undefined || raw.sub !== undefined) ? String(raw.sub_url || raw.sub || "") : (prev.subUrl || ""),
+          balance: raw && raw.balance !== undefined ? Number(raw.balance) || 0 : (raw && raw.wallet !== undefined ? Number(raw.wallet) || 0 : (prev.balance || 0)),
+          refCode: pick(raw && (raw.ref_code || raw.referral_code || raw.ref), pick(prev.refCode, "CLUB-GUEST")),
+          refUrl: pick(raw && (raw.ref_link || raw.ref_url), prev.refUrl || ""),
+          botUsername: pick(raw && raw.bot_username, prev.botUsername || "")
         };
 
         if (!state.refUrl) {
@@ -2109,6 +2121,13 @@
           }
         }
         return state;
+      }
+
+      function parseHashState() {
+        const hash = location.hash || "";
+        const match = hash.match(/(?:^#|&)d=([A-Za-z0-9\-_]+)/);
+        const raw = match ? decodeBase64UrlJson(match[1]) : null;
+        return buildState(raw, !raw && !(tg && tg.initData), null);
       }
 
       function applyState(state) {
@@ -2124,7 +2143,7 @@
         const phoneBox = document.getElementById("phoneUnverifiedBox");
         if (phoneBadge && phoneSub && phoneBox) {
           if (state.phoneVerified) {
-            phoneBadge.textContent = state.phoneMasked ? "تایید شده: " + state.phoneMasked : "تایید شده";
+            phoneBadge.textContent = state.phoneMasked ? "✅ تایید شده (" + state.phoneMasked + ")" : "✅ تایید شده";
             phoneBadge.className = "badge badge-emerald";
             phoneSub.textContent = "حساب شما با شماره موبایل تایید و محافظت شده است";
             phoneBox.style.display = "none";
@@ -2161,7 +2180,10 @@
               active: "فعال",
               expired: "منقضی",
               revoked: "لغو شده",
+              pending: "در انتظار",
+              awaiting_receipt: "در انتظار فیش",
               pending_receipt: "در انتظار فیش",
+              receipt_submitted: "در حال بررسی",
               pending_review: "در حال بررسی",
               approved: "تایید شده",
               rejected: "رد شده"
@@ -2200,23 +2222,24 @@
               servicesList.appendChild(item);
             });
 
-            if (state.services.length === 0 && state.orders.length > 0) {
+            if (state.orders.length > 0) {
               state.orders.slice(0, 3).forEach(function (ord) {
+                if (!ord) return;
                 const item = document.createElement("div");
                 item.className = "service-item";
                 const info = document.createElement("div");
                 info.className = "service-item-info";
                 const title = document.createElement("div");
                 title.className = "service-item-title";
-                title.textContent = "سفارش #" + toPersianDigits(ord.id || "") + " — " + (ord.plan || "");
+                title.textContent = "سفارش #" + toPersianDigits(ord.id || "") + " — " + (ord.label || ord.plan || "");
                 const meta = document.createElement("div");
                 meta.className = "service-item-meta";
-                meta.textContent = formatToman(ord.amount || 0);
+                meta.textContent = Number(ord.amount) > 0 ? formatToman(ord.amount) : (statusTextMap[ord.status] || ord.status || "");
                 info.appendChild(title);
                 info.appendChild(meta);
 
                 const b = document.createElement("span");
-                b.className = ord.status === "approved" ? "badge badge-emerald" : "badge badge-amber";
+                b.className = ord.status === "approved" ? "badge badge-emerald" : (ord.status === "rejected" ? "badge badge-muted" : "badge badge-amber");
                 b.textContent = statusTextMap[ord.status] || ord.status || "";
                 item.appendChild(info);
                 item.appendChild(b);
@@ -2280,7 +2303,7 @@
             dns2El.textContent = lockedPlaceholder;
             dns2El.className = "copy-val is-pending";
             copyDns2Btn.disabled = true;
-          } else if (state.dns2) {
+          } else if (state.dns1 && state.dns2) {
             dns2El.textContent = state.dns2;
             dns2El.className = "copy-val ltr mono";
             copyDns2Btn.disabled = false;
@@ -2652,10 +2675,50 @@
         txt.textContent = on ? "سیستم پایدار" : "آفلاین";
       }
 
+      let currentState = parseHashState();
+      let isHydratingProfile = false;
+      let lastProfileFetchAt = 0;
+
+      async function hydrateLiveProfile(force) {
+        if (!(tg && tg.initData)) return;
+        const now = Date.now();
+        if (isHydratingProfile) return;
+        if (!force && (now - lastProfileFetchAt) < 2500) return;
+        isHydratingProfile = true;
+        lastProfileFetchAt = now;
+        try {
+          const resp = await fetch("https://club-app.pqfallen.workers.dev/api/me", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ initData: tg.initData })
+          });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (data && data.ok) {
+            currentState = buildState(data, false, currentState);
+            applyState(currentState);
+          }
+        } catch (_) {
+          /* Keep existing hash/fallback state on network hiccup */
+        } finally {
+          isHydratingProfile = false;
+        }
+      }
+
       window.addEventListener("online", updateOnlineIndicator);
       window.addEventListener("offline", updateOnlineIndicator);
       window.addEventListener("hashchange", function () {
-        applyState(parseHashState());
+        currentState = parseHashState();
+        applyState(currentState);
+        hydrateLiveProfile(true);
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") {
+          hydrateLiveProfile(false);
+        }
+      });
+      window.addEventListener("focus", function () {
+        hydrateLiveProfile(false);
       });
 
       setupNavigation();
@@ -2663,7 +2726,8 @@
       renderPublicDnsList();
       renderPingGrid();
       updateOnlineIndicator();
-      applyState(parseHashState());
+      applyState(currentState);
+      hydrateLiveProfile(true);
     })();
   </script>
 </body>
