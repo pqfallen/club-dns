@@ -1725,6 +1725,9 @@
             <span class="plan-price-label">تعرفه اشتراک</span>
             <span class="plan-price-val num">۳۸۰,۰۰۰ تومان / ماهانه</span>
           </div>
+          <div class="tip-banner" style="margin-bottom:10px;">
+            <span>⚠️ فقط برای PC و روتر (مستقیم روی PS5/Xbox نصب نمی‌شود)</span>
+          </div>
           <button type="button" class="btn btn-emerald-outline" data-buy-plan="vip_gaming_udp" data-price-toman="380000">خرید Ping Boost</button>
         </article>
 
@@ -2026,19 +2029,33 @@
         document.body.removeChild(ta);
       }
 
-      function tgSend(payload) {
+      async function tgSend(payload) {
         if (tg && tg.HapticFeedback) {
           try { tg.HapticFeedback.impactOccurred("medium"); } catch (_) {}
         }
-        if (tg && typeof tg.sendData === "function") {
-          try {
-            tg.sendData(JSON.stringify(payload));
-            showToast("درخواست به ربات ارسال شد");
+        try {
+          const bodyPayload = Object.assign({ initData: (tg && tg.initData) || "" }, payload || {});
+          const resp = await fetch("https://club-app.pqfallen.workers.dev/api/action", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(bodyPayload)
+          });
+          let data = null;
+          try { data = await resp.json(); } catch (_) {}
+          if (resp.ok && (!data || data.ok !== false)) {
+            showToast("✅ به ربات ارسال شد — چت ربات را ببینید");
             return true;
-          } catch (_) {}
+          }
+          if (resp.status === 401) {
+            showToast("❌ لطفاً مینی‌اپ را از داخل ربات تلگرام باز کنید");
+          } else {
+            showToast("❌ خطا در ارسال به ربات (" + resp.status + ")");
+          }
+          return false;
+        } catch (_) {
+          showToast("❌ خطا در ارتباط با سرور — دوباره تلاش کنید");
+          return false;
         }
-        showToast("پیش‌نمایش: اکشن " + (payload.action || "") + " ثبت شد");
-        return false;
       }
 
       function decodeBase64UrlJson(b64u) {
