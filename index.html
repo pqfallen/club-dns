@@ -2175,7 +2175,7 @@
         const phoneBox = document.getElementById("phoneUnverifiedBox");
         if (phoneBadge && phoneSub && phoneBox) {
           if (state.phoneVerified) {
-            phoneBadge.textContent = state.phoneMasked ? "تایید شده (" + state.phoneMasked + ")" : "تایید شده";
+            phoneBadge.textContent = state.phoneMasked ? "تایید شده (\u2066" + state.phoneMasked + "\u2069)" : "تایید شده";
             phoneBadge.className = "badge badge-emerald";
             phoneSub.textContent = "حساب شما با شماره موبایل تایید و محافظت شده است";
             phoneBox.style.display = "none";
