@@ -614,7 +614,7 @@
       cursor: not-allowed;
     }
 
-    /* Game Pills & Zero Traffic Banner */
+    /* Game Pills & Plan Price Row */
     .pills-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -632,18 +632,26 @@
       font-weight: 600;
     }
 
-    .zero-traffic-banner {
+    .plan-price-row {
       display: flex;
-      align-items: center;
+      align-items: baseline;
+      justify-content: space-between;
       gap: 8px;
-      padding: 9px 11px;
-      margin-top: 10px;
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
-      background: var(--emerald-soft);
-      border: 1px solid rgba(16, 185, 129, 0.26);
-      color: #A7F3D0;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .plan-price-label {
       font-size: 11.5px;
-      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .plan-price-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FDBA74;
     }
 
     /* Collapsible Free Public DNS */
@@ -1159,6 +1167,70 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Account Verification & My Services */
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .service-item-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .service-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-1, #f8fafc);
+    }
+
+    .service-item-meta {
+      font-size: 11px;
+      color: var(--text-3, #94a3b8);
+    }
+
+    .verify-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(251, 146, 60, 0.08);
+      border: 1px solid rgba(251, 146, 60, 0.28);
+    }
+
+    .verify-banner p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #fed7aa;
+    }
+
+    .empty-state-note {
+      font-size: 12.5px;
+      color: var(--text-3, #94a3b8);
+      text-align: center;
+      padding: 10px 8px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1207,12 +1279,59 @@
             </div>
             <div class="pulse-chip">
               <span class="mini-dot cyan" aria-hidden="true"></span>
-              <span>Gaming UDP</span>
+              <span>Ping Boost</span>
             </div>
             <div class="pulse-chip">
               <span class="mini-dot" aria-hidden="true"></span>
               <span>VPN</span>
             </div>
+          </div>
+        </div>
+
+        <!-- Phone Verification / Security Gate Card -->
+        <div class="card" id="phoneVerifyCard">
+          <div class="card-head" style="margin-bottom:8px;">
+            <div class="card-title-wrap">
+              <div class="icon-box amber" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                  <line x1="12" y1="18" x2="12.01" y2="18"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">احراز هویت شماره موبایل</h2>
+                <p id="phoneVerifySubtitle" class="card-subtitle">قفل امنیتی نمایش DNS و سرویس‌ها</p>
+              </div>
+            </div>
+            <span id="phoneVerifyBadge" class="badge badge-amber">تایید نشده</span>
+          </div>
+
+          <div id="phoneUnverifiedBox" class="verify-banner">
+            <p>برای مشاهده DNS و وضعیت سرویس‌ها، شماره موبایل خود را در ربات تایید کنید.</p>
+            <button type="button" id="btnVerifyPhone" class="btn btn-primary btn-sm">تایید شماره موبایل در ربات</button>
+          </div>
+        </div>
+
+        <!-- My Services & Purchases Card -->
+        <div class="card" id="myServicesCard">
+          <div class="card-head" style="margin-bottom:6px;">
+            <div class="card-title-wrap">
+              <div class="icon-box emerald" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">سرویس‌ها و خریدهای من</h2>
+                <p class="card-subtitle">وضعیت اشتراک‌های فعال و سفارش‌های اخیر</p>
+              </div>
+            </div>
+            <span id="servicesCountBadge" class="badge badge-muted">۰ سرویس</span>
+          </div>
+          <div id="myServicesList" class="service-list">
+            <div class="empty-state-note">هنوز سرویسی برای این حساب ثبت نشده است.</div>
           </div>
         </div>
 
@@ -1228,7 +1347,7 @@
               </div>
               <div>
                 <h2 class="card-title">ثبت / آپدیت IP من</h2>
-                <p class="card-subtitle">اتصال فوری Smart DNS به آی‌پی فعلی مودم یا گوشی</p>
+                <p class="card-subtitle">اتصال فوری Smart DNS به آی‌پی فعلی شما</p>
               </div>
             </div>
             <span class="badge badge-emerald">
@@ -1281,7 +1400,7 @@
               </div>
               <div>
                 <h2 class="card-title">تست رایگان ۲۴ ساعته</h2>
-                <p class="card-subtitle">بررسی کیفیت پینگ و رفع تحریم پیش از خرید اشتراک</p>
+                <p class="card-subtitle">بررسی پینگ و رفع تحریم پیش از خرید</p>
               </div>
             </div>
             <span class="badge badge-cyan">فعال‌سازی آنی</span>
@@ -1312,7 +1431,7 @@
               </div>
               <div>
                 <h2 class="card-title">Smart DNS اختصاصی (PS5 / Xbox / PC)</h2>
-                <p class="card-subtitle">بدون افت سرعت و بدون نیاز به اپلیکیشن روی کنسول</p>
+                <p class="card-subtitle">بدون افت سرعت و بدون نیاز به برنامه روی کنسول</p>
               </div>
             </div>
           </div>
@@ -1340,21 +1459,12 @@
             <span class="game-pill">MLBB</span>
             <span class="game-pill">Valorant</span>
             <span class="game-pill">Steam</span>
-            <span class="game-pill">PSN</span>
+            <span class="game-pill">PS5</span>
             <span class="game-pill">Xbox</span>
-          </div>
-
-          <div class="zero-traffic-banner">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span>دانلود بازی مستقیم (صفر مصرف ترافیک)</span>
           </div>
         </div>
 
-        <!-- تونل VIP گیمینگ UDP -->
+        <!-- Ping Boost (کاهش پینگ) -->
         <div class="card">
           <div class="card-head">
             <div class="card-title-wrap">
@@ -1371,8 +1481,8 @@
                 </svg>
               </div>
               <div>
-                <h2 class="card-title">تونل VIP گیمینگ UDP (میکروتیک و PC)</h2>
-                <p class="card-subtitle">مسیر اختصاصی کاهش پینگ و پکت‌لاس برای بازی‌های آنلاین</p>
+                <h2 class="card-title">Ping Boost (کاهش پینگ)</h2>
+                <p class="card-subtitle">مخصوص PC و روتر — کاهش پینگ و حذف پکت‌لاس</p>
               </div>
             </div>
           </div>
@@ -1436,7 +1546,7 @@
               </div>
               <div style="text-align:right;">
                 <h2 class="card-title">DNS رایگان عمومی</h2>
-                <p class="card-subtitle">سرویس‌های ضدتحریم عمومی برای تست و استفاده آزاد</p>
+                <p class="card-subtitle">سرویس‌های ضدتحریم عمومی برای تست آزاد</p>
               </div>
             </div>
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1511,11 +1621,11 @@
           <ul class="plan-features">
             <li>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>پایداری حداکثری روی همراه اول، ایرانسل، فیبر و سرویس‌های AI</span>
+              <span>پایداری بالا روی همراه اول، ایرانسل، فیبر و AI</span>
             </li>
             <li>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>اعتبار ۱ ماهه بدون محدودیت تعداد کاربر همزمان</span>
+              <span>۱ ماهه بدون محدودیت کاربر همزمان</span>
             </li>
           </ul>
           <button type="button" id="btnBuyTunnelVpn" class="btn btn-primary">خرید ۵۰ گیگ VPN تونل‌شده (۳۵۰,۰۰۰ تومان)</button>
@@ -1537,22 +1647,22 @@
                 <p class="card-subtitle">ترکیه + سوئد، ۲ کاربره، ۱ ماهه — ۵۵۰,۰۰۰ تومان</p>
               </div>
             </div>
-            <span class="badge badge-emerald">🎁 ۱ ماه Smart DNS رایگان هدیه</span>
+            <span class="badge badge-emerald">🎁 ۱ ماه Smart DNS رایگان</span>
           </div>
           <ul class="plan-features">
             <li>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>حجم نامحدود با لوکیشن همزمان ترکیه و سوئد برای ۲ کاربر</span>
+              <span>حجم نامحدود با لوکیشن ترکیه و سوئد (۲ کاربر)</span>
             </li>
             <li>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>همراه با ۱ ماه اشتراک Smart DNS رایگان هدیه برای کنسول و PC</span>
+              <span>همراه با ۱ ماه Smart DNS رایگان برای کنسول و PC</span>
             </li>
           </ul>
           <button type="button" id="btnBuyDirectUnlim" class="btn btn-cyan-outline">خرید VPN مستقیم نامحدود (۵۵۰,۰۰۰ تومان)</button>
         </article>
 
-        <!-- Plan 3: Smart DNS اشتراکی -->
+        <!-- Plan 3: Smart DNS اختصاصی -->
         <article class="card plan-card">
           <div class="card-head" style="margin-bottom:0;">
             <div class="card-title-wrap">
@@ -1562,7 +1672,7 @@
                 </svg>
               </div>
               <div>
-                <h2 class="card-title">Smart DNS اشتراکی (۳۰ روزه)</h2>
+                <h2 class="card-title">Smart DNS اختصاصی (۳۰ روزه)</h2>
                 <p class="card-subtitle">مخصوص PS5، Xbox، موبایل و PC</p>
               </div>
             </div>
@@ -1575,13 +1685,17 @@
             </li>
             <li>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>دانلود بازی با سرعت کامل خط (صفر مصرف ترافیک)</span>
+              <span>آپدیت بازی‌ها با سرعت کامل نت خودت</span>
             </li>
           </ul>
-          <button type="button" class="btn btn-cyan-outline" data-buy-plan="smart_dns_30d">خرید اشتراک Smart DNS</button>
+          <div class="plan-price-row">
+            <span class="plan-price-label">تعرفه اشتراک</span>
+            <span class="plan-price-val num">۲۵۰,۰۰۰ تومان / ماهانه</span>
+          </div>
+          <button type="button" class="btn btn-cyan-outline" data-buy-plan="smart_dns_30d" data-price-toman="250000">خرید Smart DNS اختصاصی</button>
         </article>
 
-        <!-- Plan 4: VIP تونل گیمینگ UDP -->
+        <!-- Plan 4: Ping Boost (کاهش پینگ) -->
         <article class="card plan-card">
           <div class="card-head" style="margin-bottom:0;">
             <div class="card-title-wrap">
@@ -1591,8 +1705,8 @@
                 </svg>
               </div>
               <div>
-                <h2 class="card-title">VIP تونل گیمینگ UDP (میکروتیک / PC)</h2>
-                <p class="card-subtitle">کاهش محسوس پینگ، جیتر و پکت‌لاس</p>
+                <h2 class="card-title">Ping Boost (کاهش پینگ)</h2>
+                <p class="card-subtitle">مخصوص PC و روتر — کاهش پینگ و حذف پکت‌لاس</p>
               </div>
             </div>
             <span class="badge badge-emerald">پینگ رقابتی</span>
@@ -1600,14 +1714,18 @@
           <ul class="plan-features">
             <li>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>فایل آماده WireGuard برای Windows + اسکریپت MikroTik v7</span>
+              <span>اتصال ساده روی ویندوز و روتر (میکروتیک)</span>
             </li>
             <li>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>مناسب EA FC، Warzone، Valorant و بازی‌های کنسول</span>
+              <span>مناسب Valorant، Warzone، EA FC و بازی‌های آنلاین</span>
             </li>
           </ul>
-          <button type="button" class="btn btn-emerald-outline" data-buy-plan="vip_gaming_udp">خرید تونل VIP گیمینگ</button>
+          <div class="plan-price-row">
+            <span class="plan-price-label">تعرفه اشتراک</span>
+            <span class="plan-price-val num">۳۸۰,۰۰۰ تومان / ماهانه</span>
+          </div>
+          <button type="button" class="btn btn-emerald-outline" data-buy-plan="vip_gaming_udp" data-price-toman="380000">خرید Ping Boost</button>
         </article>
 
         <!-- Referral Card -->
@@ -1624,7 +1742,7 @@
               </div>
               <div>
                 <h2 class="card-title">دعوت از دوستان</h2>
-                <p class="card-subtitle">با اولین خرید هر دوستت، ۵ گیگ حجم تونل رایگان هدیه بگیر!</p>
+                <p class="card-subtitle">با اولین خرید هر دوست، ۵ گیگ تونل رایگان هدیه بگیر!</p>
               </div>
             </div>
           </div>
@@ -1667,7 +1785,7 @@
               <line x1="12" y1="9" x2="12" y2="13"/>
               <line x1="12" y1="17" x2="12.01" y2="17"/>
             </svg>
-            <span>برای نتیجه واقعی روی اینترنت ایران، حتماً VPN را خاموش کنید.</span>
+            <span>برای نتیجه دقیق روی اینترنت ایران، VPN را خاموش کنید.</span>
           </div>
 
           <button type="button" id="btnRunPing" class="btn btn-primary">
@@ -1844,7 +1962,7 @@
       const PING_TARGETS = [
         { id: "ea", name: "EA Servers", url: "https://www.ea.com/favicon.ico", ms: null, state: "idle" },
         { id: "steam", name: "Steam", url: "https://store.steampowered.com/favicon.ico", ms: null, state: "idle" },
-        { id: "psn", name: "PSN", url: "https://www.playstation.com/favicon.ico", ms: null, state: "idle" },
+        { id: "psn", name: "PS5", url: "https://www.playstation.com/favicon.ico", ms: null, state: "idle" },
         { id: "xbox", name: "Xbox Live", url: "https://www.xbox.com/favicon.ico", ms: null, state: "idle" },
         { id: "valorant", name: "Valorant", url: "https://playvalorant.com/favicon.ico", ms: null, state: "idle" },
         { id: "cf", name: "Cloudflare", url: "https://1.1.1.1/cdn-cgi/trace", ms: null, state: "idle" }
@@ -1948,6 +2066,10 @@
         const state = {
           isDemo: !raw,
           firstName: (raw && (raw.first_name || raw.name)) || (tgUser && tgUser.first_name) || "گیمر",
+          phoneVerified: Boolean(raw && raw.phone_verified),
+          phoneMasked: (raw && raw.phone_masked) || "",
+          services: raw && Array.isArray(raw.services) ? raw.services : [],
+          orders: raw && Array.isArray(raw.orders) ? raw.orders : [],
           ip: (raw && (raw.ip || raw.registered_ip)) || "",
           ipActive: Boolean(raw && (raw.ip || raw.registered_ip || raw.ip_active)),
           daysLeft: raw && raw.days_left !== undefined ? Math.max(0, Math.min(30, Number(raw.days_left) || 0)) : 0,
@@ -1978,6 +2100,114 @@
 
         const demoBadge = document.getElementById("demoModeBadge");
         if (demoBadge) demoBadge.style.display = state.isDemo ? "inline-flex" : "none";
+
+        /* Home: Phone verification gate */
+        const phoneBadge = document.getElementById("phoneVerifyBadge");
+        const phoneSub = document.getElementById("phoneVerifySubtitle");
+        const phoneBox = document.getElementById("phoneUnverifiedBox");
+        if (phoneBadge && phoneSub && phoneBox) {
+          if (state.phoneVerified) {
+            phoneBadge.textContent = state.phoneMasked ? "تایید شده: " + state.phoneMasked : "تایید شده";
+            phoneBadge.className = "badge badge-emerald";
+            phoneSub.textContent = "حساب شما با شماره موبایل تایید و محافظت شده است";
+            phoneBox.style.display = "none";
+          } else {
+            phoneBadge.textContent = "تایید نشده";
+            phoneBadge.className = "badge badge-amber";
+            phoneSub.textContent = "قفل امنیتی برای نمایش DNS و وضعیت خریدها";
+            phoneBox.style.display = "flex";
+          }
+        }
+
+        /* Home: My Services & Recent Purchases */
+        const servicesList = document.getElementById("myServicesList");
+        const servicesBadge = document.getElementById("servicesCountBadge");
+        if (servicesList) {
+          servicesList.innerHTML = "";
+          const activeCount = state.services.filter(function (s) { return s && s.status === "active"; }).length;
+          if (servicesBadge) {
+            servicesBadge.textContent = toPersianDigits(activeCount) + " سرویس فعال";
+            servicesBadge.className = activeCount > 0 ? "badge badge-emerald" : "badge badge-muted";
+          }
+          if (!state.phoneVerified) {
+            const note = document.createElement("div");
+            note.className = "empty-state-note";
+            note.textContent = "پس از تایید شماره موبایل، لیست سرویس‌ها و خریدهای شما اینجا نمایش داده می‌شود.";
+            servicesList.appendChild(note);
+          } else if (state.services.length === 0 && state.orders.length === 0) {
+            const note = document.createElement("div");
+            note.className = "empty-state-note";
+            note.textContent = "هنوز سرویسی برای این حساب ثبت نشده است.";
+            servicesList.appendChild(note);
+          } else {
+            const statusTextMap = {
+              active: "فعال",
+              expired: "منقضی",
+              revoked: "لغو شده",
+              pending_receipt: "در انتظار فیش",
+              pending_review: "در حال بررسی",
+              approved: "تایید شده",
+              rejected: "رد شده"
+            };
+            state.services.forEach(function (svc) {
+              if (!svc) return;
+              const item = document.createElement("div");
+              item.className = "service-item";
+
+              const info = document.createElement("div");
+              info.className = "service-item-info";
+              const title = document.createElement("div");
+              title.className = "service-item-title";
+              title.textContent = svc.label || svc.type || "سرویس";
+
+              const metaParts = [];
+              if (svc.status === "active" && Number(svc.days_left) > 0) {
+                metaParts.push(toPersianDigits(svc.days_left) + " روز باقی‌مانده");
+              }
+              if (Number(svc.quota_gb) > 0) {
+                metaParts.push(toPersianDigits(svc.quota_gb) + " گیگ حجم");
+              }
+              const meta = document.createElement("div");
+              meta.className = "service-item-meta";
+              meta.textContent = metaParts.length > 0 ? metaParts.join(" · ") : (statusTextMap[svc.status] || svc.status || "");
+
+              info.appendChild(title);
+              info.appendChild(meta);
+
+              const b = document.createElement("span");
+              b.className = svc.status === "active" ? "badge badge-emerald" : "badge badge-muted";
+              b.textContent = statusTextMap[svc.status] || svc.status || "";
+
+              item.appendChild(info);
+              item.appendChild(b);
+              servicesList.appendChild(item);
+            });
+
+            if (state.services.length === 0 && state.orders.length > 0) {
+              state.orders.slice(0, 3).forEach(function (ord) {
+                const item = document.createElement("div");
+                item.className = "service-item";
+                const info = document.createElement("div");
+                info.className = "service-item-info";
+                const title = document.createElement("div");
+                title.className = "service-item-title";
+                title.textContent = "سفارش #" + toPersianDigits(ord.id || "") + " — " + (ord.plan || "");
+                const meta = document.createElement("div");
+                meta.className = "service-item-meta";
+                meta.textContent = formatToman(ord.amount || 0);
+                info.appendChild(title);
+                info.appendChild(meta);
+
+                const b = document.createElement("span");
+                b.className = ord.status === "approved" ? "badge badge-emerald" : "badge badge-amber";
+                b.textContent = statusTextMap[ord.status] || ord.status || "";
+                item.appendChild(info);
+                item.appendChild(b);
+                servicesList.appendChild(item);
+              });
+            }
+          }
+        }
 
         /* Home: IP + 30-day progress */
         const ipValEl = document.getElementById("registeredIpVal");
@@ -2010,8 +2240,13 @@
         const copyDns1Btn = document.getElementById("copyDns1Btn");
         const copyDns2Btn = document.getElementById("copyDns2Btn");
 
+        const lockedPlaceholder = "نیازمند تایید شماره موبایل در ربات";
         if (dns1El && copyDns1Btn) {
-          if (state.dns1) {
+          if (!state.phoneVerified) {
+            dns1El.textContent = lockedPlaceholder;
+            dns1El.className = "copy-val is-pending";
+            copyDns1Btn.disabled = true;
+          } else if (state.dns1) {
             dns1El.textContent = state.dns1;
             dns1El.className = "copy-val ltr mono";
             copyDns1Btn.disabled = false;
@@ -2024,7 +2259,11 @@
         }
 
         if (dns2El && copyDns2Btn) {
-          if (state.dns2) {
+          if (!state.phoneVerified) {
+            dns2El.textContent = lockedPlaceholder;
+            dns2El.className = "copy-val is-pending";
+            copyDns2Btn.disabled = true;
+          } else if (state.dns2) {
             dns2El.textContent = state.dns2;
             dns2El.className = "copy-val ltr mono";
             copyDns2Btn.disabled = false;
@@ -2041,16 +2280,20 @@
         const subEl = document.getElementById("subLinkVal");
         const copySubBtn = document.getElementById("copySubBtn");
         if (vpnBadge) {
-          if (state.vpnPlan) {
+          if (state.phoneVerified && state.vpnPlan) {
             vpnBadge.textContent = state.vpnPlan;
             vpnBadge.className = "badge badge-cyan";
           } else {
-            vpnBadge.textContent = "غیرفعال";
+            vpnBadge.textContent = state.phoneVerified ? "غیرفعال" : "قفل";
             vpnBadge.className = "badge badge-muted";
           }
         }
         if (subEl && copySubBtn) {
-          if (state.subUrl) {
+          if (!state.phoneVerified) {
+            subEl.textContent = lockedPlaceholder;
+            subEl.className = "copy-val is-pending";
+            copySubBtn.disabled = true;
+          } else if (state.subUrl) {
             subEl.textContent = state.subUrl;
             subEl.className = "copy-val ltr mono";
             copySubBtn.disabled = false;
@@ -2260,6 +2503,7 @@
           if (el) el.addEventListener("click", fn);
         };
 
+        bindClick("btnVerifyPhone", function () { tgSend({ action: "verify_phone" }); });
         bindClick("btnRegisterIp", function () { tgSend({ action: "register_ip" }); });
         bindClick("btnRequestTrial", function () { tgSend({ action: "request_trial" }); });
         bindClick("btnWgPc", function () { tgSend({ action: "get_wg_pc" }); });
@@ -2270,7 +2514,13 @@
         document.querySelectorAll("[data-buy-plan]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             const plan = btn.getAttribute("data-buy-plan");
-            tgSend({ action: "buy_plan", plan: plan });
+            const rawPrice = btn.getAttribute("data-price-toman");
+            const payload = { action: "buy_plan", plan: plan };
+            if (rawPrice) {
+              const price = Number(rawPrice);
+              if (Number.isFinite(price) && price > 0) payload.price_toman = price;
+            }
+            tgSend(payload);
           });
         });
 
