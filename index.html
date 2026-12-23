@@ -1204,6 +1204,38 @@
       color: var(--text-3, #94a3b8);
     }
 
+    .service-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-cancel-order {
+      appearance: none;
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-cancel-order:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(239, 68, 68, 0.6);
+    }
+
+    .btn-cancel-order:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
     .verify-banner {
       display: flex;
       flex-direction: column;
@@ -2160,7 +2192,9 @@
         const servicesBadge = document.getElementById("servicesCountBadge");
         if (servicesList) {
           servicesList.innerHTML = "";
-          const activeCount = state.services.filter(function (s) { return s && s.status === "active"; }).length;
+          const visibleServices = state.services.filter(function (s) { return s && s.status !== "cancelled"; });
+          const visibleOrders = state.orders.filter(function (o) { return o && o.status !== "cancelled"; });
+          const activeCount = visibleServices.filter(function (s) { return s.status === "active"; }).length;
           if (servicesBadge) {
             servicesBadge.textContent = toPersianDigits(activeCount) + " سرویس فعال";
             servicesBadge.className = activeCount > 0 ? "badge badge-emerald" : "badge badge-muted";
@@ -2170,7 +2204,7 @@
             note.className = "empty-state-note";
             note.textContent = "پس از تایید شماره موبایل، لیست سرویس‌ها و خریدهای شما اینجا نمایش داده می‌شود.";
             servicesList.appendChild(note);
-          } else if (state.services.length === 0 && state.orders.length === 0) {
+          } else if (visibleServices.length === 0 && visibleOrders.length === 0) {
             const note = document.createElement("div");
             note.className = "empty-state-note";
             note.textContent = "هنوز سرویسی برای این حساب ثبت نشده است.";
@@ -2180,6 +2214,7 @@
               active: "فعال",
               expired: "منقضی",
               revoked: "لغو شده",
+              cancelled: "لغو شده",
               pending: "در انتظار",
               awaiting_receipt: "در انتظار فیش",
               pending_receipt: "در انتظار فیش",
@@ -2188,8 +2223,49 @@
               approved: "تایید شده",
               rejected: "رد شده"
             };
-            state.services.forEach(function (svc) {
-              if (!svc) return;
+            const buildServiceActions = function (badgeEl, entry) {
+              const wrap = document.createElement("div");
+              wrap.className = "service-item-actions";
+              wrap.appendChild(badgeEl);
+              const oid = entry && (entry.order_id || entry.id);
+              if (entry && entry.cancellable === true && oid) {
+                const cancelBtn = document.createElement("button");
+                cancelBtn.type = "button";
+                cancelBtn.className = "btn-cancel-order";
+                cancelBtn.textContent = "لغو";
+                cancelBtn.addEventListener("click", async function () {
+                  cancelBtn.disabled = true;
+                  cancelBtn.textContent = "...";
+                  try {
+                    const resp = await fetch("https://club-app.pqfallen.workers.dev/api/action", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        initData: (tg && tg.initData) || "",
+                        action: "cancel_order",
+                        order_id: oid
+                      })
+                    });
+                    let resData = null;
+                    try { resData = await resp.json(); } catch (_) {}
+                    if (resp.ok && (!resData || resData.ok !== false)) {
+                      showToast("سفارش لغو شد");
+                      await hydrateLiveProfile(true);
+                      return;
+                    }
+                    showToast("❌ امکان لغو سفارش وجود ندارد");
+                  } catch (_) {
+                    showToast("❌ خطا در ارتباط با سرور");
+                  }
+                  cancelBtn.disabled = false;
+                  cancelBtn.textContent = "لغو";
+                });
+                wrap.appendChild(cancelBtn);
+              }
+              return wrap;
+            };
+
+            visibleServices.forEach(function (svc) {
               const item = document.createElement("div");
               item.className = "service-item";
 
@@ -2218,13 +2294,12 @@
               b.textContent = statusTextMap[svc.status] || svc.status || "";
 
               item.appendChild(info);
-              item.appendChild(b);
+              item.appendChild(buildServiceActions(b, svc));
               servicesList.appendChild(item);
             });
 
-            if (state.orders.length > 0) {
-              state.orders.slice(0, 3).forEach(function (ord) {
-                if (!ord) return;
+            if (visibleOrders.length > 0) {
+              visibleOrders.slice(0, 3).forEach(function (ord) {
                 const item = document.createElement("div");
                 item.className = "service-item";
                 const info = document.createElement("div");
@@ -2242,7 +2317,7 @@
                 b.className = ord.status === "approved" ? "badge badge-emerald" : (ord.status === "rejected" ? "badge badge-muted" : "badge badge-amber");
                 b.textContent = statusTextMap[ord.status] || ord.status || "";
                 item.appendChild(info);
-                item.appendChild(b);
+                item.appendChild(buildServiceActions(b, ord));
                 servicesList.appendChild(item);
               });
             }
