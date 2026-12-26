@@ -1462,6 +1462,28 @@ header,.tab-panel,.app,.wrap,main{position:relative;z-index:1}.bottom-nav{z-inde
 .progress-fill{background:linear-gradient(90deg,var(--teal),var(--teal-light));box-shadow:0 0 12px rgba(94,234,212,.6)}
 .icon-box{color:var(--teal)}
 
+
+/* Bugfix pass after live Telegram check */
+.app-shell{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+.card{border:1.5px solid rgba(94,234,212,.28)!important}
+:root[data-theme="light"] .card,:root[data-theme="light"] .plan-card{border:1.5px solid #cfd8cc!important;background:linear-gradient(145deg,#ffffff,#f2f6ef)!important}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .plan-card{background:linear-gradient(145deg,#202723,#171c19)!important;border-color:#3d4a43!important}
+.card-hero{background:var(--inverse)!important;color:var(--inverse-text)!important;border-color:var(--inverse)!important}
+.card-hero .card-title,.card-hero .ip-meta-val{color:var(--inverse-text)!important}
+.card-hero .ip-meta-label,.card-hero .progress-labels{color:var(--inverse-text)!important;opacity:.72}
+.nav-glow{top:5px!important;transition:left .65s cubic-bezier(.2,1.35,.3,1),width .65s cubic-bezier(.2,1.35,.3,1)!important}
+.bottom-nav{overflow:hidden!important}
+:root[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.88)!important;border-color:#cfd8cc!important}
+:root[data-theme="light"] .nav-item{color:#5f6a62!important}
+.nav-item.active,:root[data-theme="dark"] .nav-item.active{color:var(--teal-light)!important}
+:root[data-theme="light"] .nav-item.active{color:#0f766e!important}
+.nav-item.icon-pop svg{animation-duration:.85s!important}
+.greeting-card{padding-inline:6px!important;overflow:visible!important}
+.greeting-name{white-space:normal!important;overflow:visible!important}
+.copy-btn{color:#fff!important;background:#0f766e!important}
+.slider-labels,.slider-scale{display:flex!important;justify-content:space-between!important;gap:12px!important;direction:ltr}
+.card-title .ltr{margin-inline:2px}
+
 /* Micro-interactions inspired by animated icon references */
 .btn,.copy-btn,.nav-item,.theme-toggle button,.acc-trigger,.disclosure-btn{transition:transform .16s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
 .btn:active,.copy-btn:active,.theme-toggle button:active{transform:scale(.96)}
@@ -1835,7 +1857,7 @@ header,.tab-panel,.app,.wrap,main{position:relative;z-index:1}.bottom-nav{z-inde
           <button type="button" id="btnTopupWallet" class="btn btn-emerald-outline btn-sm">شارژ</button>
         </div>
 
-        <!-- Plan 1: VPN حجمی -->
+        <!-- Plan 1: حجمی VPN -->
         <article class="card plan-card featured">
           <div class="card-head" style="margin-bottom:0;">
             <div class="card-title-wrap">
@@ -1847,7 +1869,7 @@ header,.tab-panel,.app,.wrap,main{position:relative;z-index:1}.bottom-nav{z-inde
                 </svg>
               </div>
               <div>
-                <h2 class="card-title">VPN حجمی</h2>
+                <h2 class="card-title">حجمی VPN</h2>
                 <p class="card-subtitle">۱ ماهه، بدون محدودیت کاربر · هر گیگ ۷,۰۰۰ تومان</p>
               </div>
             </div>
@@ -1887,7 +1909,7 @@ header,.tab-panel,.app,.wrap,main{position:relative;z-index:1}.bottom-nav{z-inde
           <button type="button" id="btnBuyTunnelVpn" class="btn btn-primary">خرید ۵۰ گیگ VPN تونل‌شده (۳۵۰,۰۰۰ تومان)</button>
         </article>
 
-        <!-- Plan 2: VPN نامحدود -->
+        <!-- Plan 2: نامحدود VPN -->
         <article class="card plan-card">
           <div class="card-head" style="margin-bottom:0;">
             <div class="card-title-wrap">
@@ -1899,7 +1921,7 @@ header,.tab-panel,.app,.wrap,main{position:relative;z-index:1}.bottom-nav{z-inde
                 </svg>
               </div>
               <div>
-                <h2 class="card-title">VPN نامحدود</h2>
+                <h2 class="card-title">نامحدود VPN</h2>
                 <p class="card-subtitle">آلمان + سوئد، ۲ کاربره، ۱ ماهه — ۵۵۰,۰۰۰ تومان</p>
               </div>
             </div>
@@ -1915,7 +1937,7 @@ header,.tab-panel,.app,.wrap,main{position:relative;z-index:1}.bottom-nav{z-inde
               <span>همراه با ۱ ماه Smart DNS رایگان برای کنسول و PC</span>
             </li>
           </ul>
-          <button type="button" id="btnBuyDirectUnlim" class="btn btn-cyan-outline">خرید VPN نامحدود (۵۵۰,۰۰۰ تومان)</button>
+          <button type="button" id="btnBuyDirectUnlim" class="btn btn-cyan-outline">خرید نامحدود VPN (۵۵۰,۰۰۰ تومان)</button>
         </article>
 
         <!-- Plan 3: Smart DNS اختصاصی -->
